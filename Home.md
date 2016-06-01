@@ -4,6 +4,7 @@ Welcome to the php_certification wiki!
 
 1. Fernando
 2. Ivan
+
 ..* Estimado 4 dias
 
 [Modulo 2 - DATA FORMATS AND TYPES](https://github.com/lisura/php_certification/wiki/2---DATA-FORMATS-AND-TYPES)
