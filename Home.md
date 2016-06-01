@@ -5,44 +5,57 @@ Welcome to the php_certification wiki!
 1. Fernando
 2. Ivan
 
-..* Estimado 4 dias
+...Estimado 4 dias
 
 [Modulo 2 - DATA FORMATS AND TYPES](https://github.com/lisura/php_certification/wiki/2---DATA-FORMATS-AND-TYPES)
+
 1. Adinan
-..* Estimado 1 dias
+...Estimado 1 dias
 
 [Modulo 3 - STRINGS](https://github.com/lisura/php_certification/wiki/3---STRINGS)
--Leandro
-Estimado 2 dias
+
+1. Leandro
+
+...Estimado 2 dias
 
 Modulo 4
--Fernando
-Estimado 2 dias
+
+1. Fernando
+
+...Estimado 2 dias
 
 Modulo 5
--Ivan
+
+1. Ivan
 Estimado 1 dias
 
 Modulo 6
--Adinan
+
+1. Adinan
 Estimado 2 dias
 
 Modulo 7
--Leandro
--Fernando
+
+1. Leandro
+2. Fernando
+
 Estimado 4 dias
 
 Modulo 8
--Ivan
+
+1. Ivan
+
 Estimado 1 dias
 
 Modulo 9
--Adinan 
--Leandro
+
+1. Adinan 
+2. Leandro
+
 Estimado 4 dias
 
 Modulo 10
--Fernando
+
+1. Fernando
+
 Estimado 2 dias
-
-
