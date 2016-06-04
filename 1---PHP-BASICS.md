@@ -23,7 +23,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent odio justo, co
 
 `<?php echo "Fernando" ?>`
 
-
+[Exemplo 1](https://github.com/lisura/php_certification/blob/master/php-certification-training-master/Examples/Closure.php)
 
 ## Operadores
 
