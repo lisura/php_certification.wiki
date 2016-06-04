@@ -1,4 +1,4 @@
-# PHP BASICO
+# PHP BASICS
 
 * [Syntax](./1---PHP-BASICS#syntax)
 * [Operadores](./1---PHP-BASICS#operadores)
