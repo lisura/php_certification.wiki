@@ -1,5 +1,6 @@
 # PHP BASICS
 
+* [Introdução](./1---PHP-BASICS##introdu%C3%A7%C3%A3o)
 * [Syntax](./1---PHP-BASICS#syntax)
 * [Operadores](./1---PHP-BASICS#operadores)
 * [Variáveis](./1---PHP-BASICS#vari%C3%A1veis)
@@ -11,20 +12,152 @@
 * [Performance](./1---PHP-BASICS#performance)
 
 
+***
 
-## Syntax
+
+
+## Introdução
 
 ### O que é o PHP?
 
 O PHP (um acrônimo recursivo para PHP: Hypertext Preprocessor) é uma linguagem de script open source de uso geral, muito utilizada, e especialmente adequada para o desenvolvimento web e que pode ser embutida dentro do HTML. 
 
-```php
-use Respect\Rest\Router;
+### O que o PHP pode fazer?
 
-$r3 = new Router;
+* Scripts do lado do servidor para prover págians WEB;
+* Scripts de Gestão de Servidor como: Crons e Gestão de manutenção;
+* Aplicações Desktop com  Extenções como [PHP-GTK](http://gtk.php.net/)
+
+### Um pouco da História
+
+* Criado inicialment por **Rasmus Lerdof** para acompanhar o número de visitantes em seu site;
+
+* Exemplo de código do antigo php/fi 0.XXX criado em 1994
+
+```php
+<!--include /text/header.html-->
+
+<!--getenv HTTP_USER_AGENT-->
+<!--ifsubstr $exec_result Mozilla-->
+  Hey, you are using Netscape!<p>
+<!--endif-->
+
+<!--sql database select * from table where user='$username'-->
+<!--ifless $numentries 1-->
+  Sorry, that record does not exist<p>
+<!--endif exit-->
+  Welcome <!--$user-->!<p>
+  You have <!--$index:0--> credits left in your account.<p>
+
+<!--include /text/footer.html-->
+```
+* Em 1997 e 1998, PHP/FI teve o apoio de milhares de usuários ao redor do mundo. Uma pesquisa Netcraft de Maio de 1998, indicou que cerca de 60.000 domínios relataram ter cabeçalhos contendo "PHP"
+
+* PHP 3.0 foi a primeira versão que se assemelha com o PHP como existe hoje. PHP/FI se encontrava ainda ineficiente e não tinha recursos que precisava para prover uma aplicação eCommerce que estavam desenvolvendo para um projeto da Universidade, **Andi Gutmans** e **Zeev Suraski** de **Tel Aviv**, **Israel**, começaram outra completa reescrita do interpretador em 1997 Junto com **Rasmus Lerdof**.
+
+* Um recurso chave foi introduzido no PHP 3.0 incluindo o suporte a programação orientada a objeto
+
+* Em junho de 1998, com muitos novos desenvolvedores ao redor do mundo unindo esforços, PHP 3.0 foi anunciado pelo novo time de desenvolvimento do PHP como o sucessor oficial para o PHP/FI 2.0. O PHP 3.0 chegou, prontamente foi instalado em 70.000 domínios em todo mundo, em seu pico, PHP 3.0 foi instalado em aproximadamente 10% dos servidores web da internet. 
+
+* Logo após o PHP 3.0 ter sido oficialmente lançado, **Zeev Suraski** e **Andi Gutmans** começaram a trabalhar em uma reescrita do core do PHP. O novo motor, chamado '**Zend Engine**' (composto pelos primeiros nome, **Ze**ev e A**nd**i), alcançou os objetivos do projeto com sucesso, e foi introduzido em meados de 1999. O PHP 4.0 baseado neste motor, e uma variedade de novos recursos adicionais, foi oficialmente lançado em Maio de 2000.
+
+* O PHP 5 foi lançado em Julho de 2004 após um longo desenvolvimento e vários pré-lançamentos. Principalmente impulsionado pelo seu core o Zend Engine 2.0 
+
+Para Referência e mais detalhes vide [Link](http://php.net/manual/pt_BR/history.php.php)
+
+## Syntax
+
+### Tags
+
+As Tags PHP são usada para identificar os pontos onde o interpretador do código deve atuar.
+Em um script php puro, é fortemente recomendado o não fechamento da TAG ao final do arquivo evitando assim o acululo de caracteres na saida do **BUFFER** de impressão.
+
+Exemplos de tags:
+
+**Tags padrão**
+```php
+<?php echo 'Olá mundo'; ?>
 ```
 
+**Shot Tags**
+```php
+<?= 'Olá mundo'; ?>
+```
+> A Short Tag vem ativa por padrão em PHP >= 5.4 independendo de configurações no php.ini
+
+**ASP Tags**
+```php
+<%= 'Olá mundo'; %>
+```
+
+**Script Tags**
+```php
+<script language="php"> echo 'Olá mundo'; </script>
+```
+
+> **ATENÇÂO**:
+> **ASP tags** e **Script Tags** Estão discontinuadas no PHP > 7.0
+
+Para Referência e mais detalhes vide [Link](http://php.net/manual/pt_BR/language.basic-syntax.phpmode.php)
+
 ## Operadores
+
+Um operador é algo que recebe um ou mais valores (ou expressões, no jargão de programação) e que devolve outro valor (e por isso os próprios construtores se tormam expressões). 
+
+
+### Precedência de Operadores
+
+* A precedência de um operador especifica quem tem mais prioridade quando há duas delas juntas. Por exemplo, na expressão **1 + 5 * 3**, a resposta é **16** e não **18** porque o operador de multiplicação ("*") tem prioridade de precedência que o operador de adição ("+"). Parênteses podem ser utilizados para forçar a precedência, se necessário. Assim, (1 + 5) * 3 é avaliado como 18.
+
+* Quando operadores tem precedência igual a associatividade decide como os operadores são agrupados. Por exemplo "-" é associado à esquerda, de forma que 1 - 2 - 3 é agrupado como (1 - 2) - 3 e resulta em -4. "=" por outro lado associa para a direita, de forma que $a = $b = $c é agrupado como $a = ($b = $c).
+
+* Operadores de igual precedência sem associatividade não podem ser utilizados uns próximos aos outros. Por exemplo 1 < 2 > 1 é ilegal no PHP. A expressão 1 <= 1 == 1 por outro lado é válida, porque o operador == tem menor precedência que o operador <=.
+
+* O uso de parenteses, embora não estritamente necessário, pode melhorar a leitura do código ao deixar o agrupamento explícito em vez de depender da associatividade e precedências implícitos. 
+
+** Precedência dos operadores**
+
+|Associação            |Operadores                    |Informação Adicional      |
+|----------------------|------------------------------|--------------------------|
+|não associativo       |clone new                     |clone e new               |
+|esquerda              |[                             |array()                   |
+|direita               |**                            |aritmética                |
+|direita               |++ -- ~ (int) (float) (string) (array) (object) (bool) @|types e incremento/decremento|
+|não associativo       |instanceof                    |tipos                     |
+|direita               |!                             |lógicos                   |
+|esquerda              |* / %                         |aritmética                |
+|esquerda              |+ - .                         |aritmética e string       |
+|esquerda              |<< >>                         |bits                      |
+|não associativo       |< <= > >=                     |comparação                |
+|não associativo       |== != === !== <> <=>          |comparação                |
+|esquerda              |&                             |bits e referências        |
+|esquerda              |^                             |bits                      |
+|esquerda              |\|                            |bits                      |
+|esquerda              |&&                            |lógicos                   |
+|esquerda              |\|\|                          |lógicos                   |
+|direita               |??                            |comparação                |
+|esquerda              |? :                           |ternário                  |
+|direita               |= += -= *= **= /= .= %= &= |= ^= <<= >>=|atribuição      |
+|esquerda              |and                           |lógicos                   |
+|esquerda              |xor                           |lógicos                   |
+|esquerda              |or                            |lógicos                   |
+
+> **ATENCÂO**: A tabela mostra a precedência dos operadores, com a maior precedência no começo.
+> Operadores com a mesma precedência estão na mesma linha, nesses casos a associatividade deles decidirá qual ordem  > eles serão avaliados.
+
+
+### Operadores Aritméticos
+### Operadores de Atribuição
+### Operadores bit a bit (bitwise)
+### Operadores de Comparação
+### Operadores de controle de erro
+### Operadores de Execução
+### Operadores de Incremento/Decremento
+### Operadores Lógicos
+### Operadores de String
+### Operadores de Arrays
+###  Operadores de tipo
+
 
 ## Variáveis
 
