@@ -14,16 +14,15 @@
 
 ## Syntax
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent odio justo, convallis ac est vel, efficitur dapibus elit. Ut a purus a nunc accumsan blandit id vel elit. Mauris aliquam, leo vel feugiat pulvinar, eros quam convallis urna, a ultricies purus tellus et lacus. Morbi quis enim ac lorem vehicula mattis quis ac libero. Proin leo metus, vulputate vitae est ut, laoreet feugiat nisi. Cras molestie magna nec rhoncus convallis. Nulla placerat nunc non tortor rutrum, eu tincidunt lectus elementum. Aliquam et purus fringilla, facilisis lacus at, mollis eros. Nulla non finibus turpis. Curabitur diam justo, pharetra id porttitor et, accumsan ut tortor. Nam molestie sem felis, eu pellentesque enim vehicula non.
+### O que é o PHP?
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent odio justo, convallis ac est vel, efficitur dapibus elit. Ut a purus a nunc accumsan blandit id vel elit. Mauris aliquam, leo vel feugiat pulvinar, eros quam convallis urna, a ultricies purus tellus et lacus. Morbi quis enim ac lorem vehicula mattis quis ac libero. Proin leo metus, vulputate vitae est ut, laoreet feugiat nisi. Cras molestie magna nec rhoncus convallis. Nulla placerat nunc non tortor rutrum, eu tincidunt lectus elementum. Aliquam et purus fringilla, facilisis lacus at, mollis eros. Nulla non finibus turpis. Curabitur diam justo, pharetra id porttitor et, accumsan ut tortor. Nam molestie sem felis, eu pellentesque enim vehicula non.
+O PHP (um acrônimo recursivo para PHP: Hypertext Preprocessor) é uma linguagem de script open source de uso geral, muito utilizada, e especialmente adequada para o desenvolvimento web e que pode ser embutida dentro do HTML. 
 
+```php
+use Respect\Rest\Router;
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent odio justo, convallis ac est vel, efficitur dapibus elit. Ut a purus a nunc accumsan blandit id vel elit. Mauris aliquam, leo vel feugiat pulvinar, eros quam convallis urna, a ultricies purus tellus et lacus. Morbi quis enim ac lorem vehicula mattis quis ac libero. Proin leo metus, vulputate vitae est ut, laoreet feugiat nisi. Cras molestie magna nec rhoncus convallis. Nulla placerat nunc non tortor rutrum, eu tincidunt lectus elementum. Aliquam et purus fringilla, facilisis lacus at, mollis eros. Nulla non finibus turpis. Curabitur diam justo, pharetra id porttitor et, accumsan ut tortor. Nam molestie sem felis, eu pellentesque enim vehicula non.
-
-`<?php echo "Fernando" ?>`
-
-[Exemplo 1](https://github.com/lisura/php_certification/blob/master/php-certification-training-master/Examples/Closure.php)
+$r3 = new Router;
+```
 
 ## Operadores
 
