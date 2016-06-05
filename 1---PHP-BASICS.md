@@ -115,7 +115,7 @@ Um operador é algo que recebe um ou mais valores (ou expressões, no jargão de
 
 * O uso de parenteses, embora não estritamente necessário, pode melhorar a leitura do código ao deixar o agrupamento explícito em vez de depender da associatividade e precedências implícitos. 
 
-** Precedência dos operadores**
+**Precedência dos operadores**
 
 |Associação            |Operadores                    |Informação Adicional      |
 |----------------------|------------------------------|--------------------------|
