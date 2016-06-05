@@ -147,9 +147,51 @@ Um operador é algo que recebe um ou mais valores (ou expressões, no jargão de
 > **ATENCÂO**: A tabela mostra a precedência dos operadores, com a maior precedência no começo.
 > Operadores com a mesma precedência estão na mesma linha, nesses casos a associatividade deles decidirá qual ordem  > eles serão avaliados.
 
-
 ### Operadores Aritméticos
+
+Lembra-se da aritmética básica da escola? Estes operadores funcionam exatamente como aqueles.
+
+**Operadores Aritméticos**
+
+|Exemplo        |Nome              |Resultado               | 
+|---------------|------------------|------------------------| 
+|-$a            |Negação           |Oposto de $a.           |
+|$a + $b        |Adição            |Soma de $a e $b.        |
+|$a - $b        |Subtração         |Diferença entre $a e $b.|
+|$a * $b        |Multiplicação     |Produto de $a e $b.     |
+|$a / $b        |Divisão           |Quociente de $a e $b.   |
+|$a % $b        |Módulo            |Resto de $a dividido por $b.|
+|$a ** $b       |Exponencial       |Resultado de $a elevado a $b. Introduzido no PHP 5.6.|
+
+O operador de divisão ("/") sempre retorna um valor com ponto flutuante, a não ser que os dois operandos sejam inteiros (ou strings que são convertidas para inteiros) e números inteiramente divisíveis, nesse caso um inteiro é retornado.
+
+Operandos de módulo são convertidos para inteiros (removendo a parte decimal) antes do processamento.
+
+O resultado do operador de módulo % tem o mesmo sinal do dividendo — ou seja, o resultado de $a % $b terá o mesmo sinal de $a.
+
+Exemplos:
+
+```php
+$a = 5
+$b = 3
+echo (-$a). PHP_EOL;
+echo ($a + $b). PHP_EOL;
+echo ($a - $b). PHP_EOL;
+echo ($a * $b). PHP_EOL;
+echo ($a / $b). PHP_EOL;
+echo ($a % 2). PHP_EOL;
+echo ($a ** $b). PHP_EOL;
+```
+
 ### Operadores de Atribuição
+
+O operador de atribuição é representado pelo '='(Igual). Não devemos encara-lo como um igualador de valores e sim como um atribuidor do valor da esquerda com o valor da direira.
+
+```php
+$a = ($b = 4) + 5; // $a é igual a 9 agora e $b foi definido como 4.
+```
+
+
 ### Operadores bit a bit (bitwise)
 ### Operadores de Comparação
 ### Operadores de controle de erro
