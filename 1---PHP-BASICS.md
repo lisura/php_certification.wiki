@@ -98,6 +98,8 @@ Exemplos de tags:
 > **ATENÇÂO**:
 > **ASP tags** e **Script Tags** Estão discontinuadas no PHP > 7.0
 
+Exercício : [LINK](https://github.com/lisura/php_certification/tree/master/Questoes/PHP_BASICO/Syntax#teste-de-syntax)
+
 Para Referência e mais detalhes vide [Link](http://php.net/manual/pt_BR/language.basic-syntax.phpmode.php)
 
 ## Operadores
