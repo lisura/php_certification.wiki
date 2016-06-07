@@ -191,9 +191,45 @@ O operador de atribuição é representado pelo '='(Igual). Não devemos encara-
 $a = ($b = 4) + 5; // $a é igual a 9 agora e $b foi definido como 4.
 ```
 
-
 ### Operadores bit a bit (bitwise)
+
+Operadores bit-a-bit permitem a avaliação e modificação de bits específicos em um tipo inteiro. 
+
+**Operadores Bit-a-bit**
+
+|Exemplo        |Nome                    |Resultado                                                               |
+|---------------|------------------------|------------------------------------------------------------------------|
+|$a & $b        |E (AND)                 |Os bits que estão ativos tanto em $a quanto em $b são ativados.         |
+|$a | $b        |OU (OR inclusivo)       |Os bits que estão ativos em $a ou em $b são ativados.                   |
+|$a ^ $b        |XOR (OR exclusivo)      |Os bits que estão ativos em $a ou em $b, mas não em ambos, são ativados.|
+|~ $a           |NÃO (NOT)               |Os bits que estão ativos em $a não são ativados, e vice-versa.          |
+|$a << $b       |Deslocamento à esquerda |Desloca os bits de $a $b passos para a esquerda (cada passo significa   multiplica por dois")|
+|$a >> $b       |Deslocamento à direita  |Desloca os bits de $a $b passos para a direita (cada passo significa "divide por dois")|
+
+> Utilize parenteses para garantir a precedência desejada. Por exemplo $a & $b == true avalia primeiro a equivalência > e depois a operação de bits, enquanto que ($a & $b) == true avalia primeiro a operação de bits e só depois a equivalência.
+
 ### Operadores de Comparação
+
+Operadores de comparação, como os seus nomes implicam, permitem que você compare dois valores.
+
+**Operadores de comparação**
+
+|Exemplo         |Nome               |Resultado                                                              |
+|----------------|-------------------|-----------------------------------------------------------------------|
+|$a == $b        |Igual              |Verdadeiro (TRUE) se $a é igual a $b.                                  |
+|$a === $b       |Idêntico           |Verdadeiro (TRUE) se $a é igual a $b, e eles são do mesmo tipo.        |
+|$a != $b        |Diferente          |Verdadeiro se $a não é igual a $b.                                     |
+|$a <> $b        |Diferente          |Verdadeiro se $a não é igual a $b.                                     |
+|$a !== $b       |Não idêntico       |Verdadeiro de $a não é igual a $b, ou eles não são do mesmo tipo (introduzido no PHP4).|
+|$a < $b         |Menor que          |Verdadeiro se $a é estritamente menor que $b.                          |
+|$a > $b         |Maior que          |Verdadeiro se $a é estritamente maior que $b.                          |
+|$a <= $b        |Menor ou igual     |Verdadeiro se $a é menor ou igual a $b.                                |
+|$a >= $b        |Maior ou igual     |Verdadeiro se $a é maior ou igual a $b.                                |
+|$a <=> $b       |Spaceship (nave espacial)|Um integer menor que, igual a ou maior que zero quando $a é, respectivamente, menor que, igual a ou maior que $b. Disponível a partir do PHP 7.|
+|$a ?? $b ?? $c  |Null coalescing    |O primeiro operando da esquerda para direita que exista e não for NULL. Retorna NULL se nenhum valor estiver definifo ou se todos nulos NULL. Disponível desde o PHP 7.|
+
+
+
 ### Operadores de controle de erro
 ### Operadores de Execução
 ### Operadores de Incremento/Decremento
