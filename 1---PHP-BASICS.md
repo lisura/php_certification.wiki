@@ -324,6 +324,51 @@ Exemplo: LINK
 
 ###  Operadores de Tipo
 
+**instanceof** é usado para determinar se um variável do PHP é uma objeto instânciado de uma certa classe:
+
+
+```php
+class MyClass
+{
+}
+
+class NotMyClass
+{
+}
+$a = new MyClass;
+
+var_dump($a instanceof MyClass);   // true
+var_dump($a instanceof NotMyClass);// false
+```
+
+**instanceof** pode também ser usado para determinar se uma variável é um objeto instânciado de uma classe que herda de uma classe pai:
+
+```php
+class MyClass
+{
+}
+
+$a = new MyClass;
+var_dump(!($a instanceof stdClass)); // TRUE
+```
+
+Por fim, **instanceof** pode também ser usado para determinar se uma variável é um objeto instânciado de uma classe que implementa uma interface: 
+
+```php
+nterface MyInterface
+{
+}
+
+class MyClass implements MyInterface
+{
+}
+
+$a = new MyClass;
+
+var_dump($a instanceof MyClass);     // true
+var_dump($a instanceof MyInterface); // true
+```
+
 
 ## Variáveis
 
