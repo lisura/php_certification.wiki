@@ -228,15 +228,101 @@ Operadores de comparação, como os seus nomes implicam, permitem que você comp
 |$a <=> $b       |Spaceship (nave espacial)|Um integer menor que, igual a ou maior que zero quando $a é, respectivamente, menor que, igual a ou maior que $b. Disponível a partir do PHP 7.|
 |$a ?? $b ?? $c  |Null coalescing    |O primeiro operando da esquerda para direita que exista e não for NULL. Retorna NULL se nenhum valor estiver definifo ou se todos nulos NULL. Disponível desde o PHP 7.|
 
+**Operador Ternário**
+Outro operador condicional é o operador "?:" (ou ternário). 
 
+**Exemplo:**
+```php
+$action = (empty($_POST['action'])) ? 'default' : $_POST['action'];
+
+// Em oposição ao IF abaixo
+
+if (empty($_POST['action'])) {
+    $action = 'default';
+} else {
+    $action = $_POST['action'];
+}
+```
 
 ### Operadores de controle de erro
+
+ O PHP suporta um operador de controle de erro: o sinal 'arroba' (@). Quando ele precede uma expressão em PHP, qualquer mensagem de erro que possa ser gerada por aquela expressão será ignorada.
+
+Se você configurar uma função personalizada de manipulação de erros com set_error_handler() ela será chamada, mas esta função personalizada pode (e deve) chamar error_reporting() que irá retornar 0 quando o erro disparado tiver sido precedido por uma @.
+
+Se o recurso track_errors estiver habilitado, qualquer mensagem de erro gerada pela expressão será gravada na variável $php_errormsg. Esta variável será sobrescrita em cada erro, assim verifique-a constantemente se você quiser usá-la. 
+
+Exmplo: LINK
+
 ### Operadores de Execução
+
+O PHP suporta um operador de execução: acentos graves (``). Note que não são aspas simples! O PHP tentará executar o conteúdo dentro dos acentos graves como um comando do shell; a saída será retornada (isto é, ela não será simplesmente mostrada na tela; ela pode ser atribuída a uma variável). A utilização do operador acento grave é idêntica a da função shell_exec(). 
+
+```php
+$output = `ls -al`;
+echo "<pre>$output</pre>";
+```
+
+> **ATENCAO**:
+> O operador de execução fica desabilitado quando "safe mode está ativo ou shell_exec() está desabilitado. 
+> **OBS**: safe_mode esá descontinuado no PHP > 5.4
+
 ### Operadores de Incremento/Decremento
+
+O PHP suporta operadores de pré e pós-incremento e decremento no estilo C. 
+
+> **ATENÇÂO**: Os operadores incremento/decremento afetam apenas números e strings. Arrays, objetos e recursos não são afetados. Decrementar NULL não gera efeitos, mas incrementar resulta em 1. 
+
+**Operadores de Incremento/Decremento**
+
+|Exemplo         |Nome             |Efeito                                                   |
+|----------------|-----------------|---------------------------------------------------------|
+|++$a            |Pré-incremento   |Incrementa $a em um, e então retorna $a.                 |
+|$a++            |Pós-incremento   |Retorna $a, e então incrementa $a em um.                 |
+|--$a            |Pré-decremento   |Decrementa $a em um, e então retorna $a.                 |
+|$a--            |Pós-decremento   |Retorna $a, e então decrementa $a em um.                 |
+
+Exemplo : LINK
+
 ### Operadores Lógicos
+
+|Exemplo        |Nome    |Resultado                                                   |
+|---------------|--------|------------------------------------------------------------|
+|$a and $b      |E       |Verdadeiro (TRUE) se tanto $a quanto $b são verdadeiros.    |
+|$a or $b       |OU      |Verdadeiro se $a ou $b são verdadeiros.                     |
+|$a xor $b      |XOR     |Verdadeiro se $a ou $b são verdadeiros, mas não ambos.      |
+|! $a           |NÃO 	 |Verdadeiro se $a não é verdadeiro.                          |
+|$a && $b       |E       |Verdadeiro se tanto $a quanto $b são verdadeiros.           |
+|$a \|\| $b     |OU 	 |Verdadeiro se $a ou $b são verdadeiros.                     |
+
+> ATENÇÂO: A razão para as duas variantes dos operandos "and" e "or" é que eles operam com precedências diferentes.
+
 ### Operadores de String
+
+Há dois operadores de string. O primeiro é o operador de concatenação ('.'), que retorna a concatenação dos seus argumentos direito e esquerdo. O segundo é o operador de atribuição de concatenação ('.='), que acrescenta o argumento do lado direito no argumento do lado esquerdo. 
+
+```php
+$a = 'Olá ';
+$b = $a . 'mundo!'; // agora $b contém 'Olá mundo!'
+
+$a = 'Olá ';
+$a .= 'mundo!';     // agora $a contém 'Olá mundo!'
+```
+
 ### Operadores de Arrays
-###  Operadores de tipo
+
+|Exemplo        |Nome            |Resultado                                                                      |
+|---------------|----------------|-------------------------------------------------------------------------------|
+|$a + $b        |União           |União de $a e $b.                                                              |
+|$a == $b       |Igualdade       |TRUE se $a e $b tem os mesmos pares de chave/valor.                            |
+|$a === $b      |Identidade      |TRUE se $a e $b tem os mesmos pares de chave/valor na mesma ordem e do mesmo tipo.|
+|$a != $b       |Desigualdade    |TRUE se $a não é igual a $b.                                                   |
+|$a <> $b       |Desigualdade    |TRUE se $a não é igual a $b.                                                   |
+|$a !== $b      |Não identidade  |TRUE se $a não é identico a $b.                                                |
+
+Exemplo: LINK
+
+###  Operadores de Tipo
 
 
 ## Variáveis
