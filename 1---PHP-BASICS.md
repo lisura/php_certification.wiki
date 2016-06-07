@@ -106,6 +106,7 @@ Para Referência e mais detalhes vide [Link](http://php.net/manual/pt_BR/languag
 
 Um operador é algo que recebe um ou mais valores (ou expressões, no jargão de programação) e que devolve outro valor (e por isso os próprios construtores se tormam expressões). 
 
+Referência: [LINK](http://php.net/manual/en/language.operators.php)
 
 ### Precedência de Operadores
 
@@ -376,8 +377,18 @@ var_dump($a instanceof MyClass);     // true
 var_dump($a instanceof MyInterface); // true
 ```
 
-
 ## Variáveis
+
+As variáveis no PHP são representadas por um cifrão ($) seguido pelo nome da variável. Os nomes de variável são case-sensitive.
+
+Nomes de variável seguem as mesmas regras como outros rótulos no PHP. Um nome de variável válido inicia-se com uma letra ou sublinhado, seguido de qualquer número de letras, números ou sublinhados. 
+
+Referência: [LINK](http://php.net/manual/pt_BR/language.variables.php)
+
+### Variáveis Pré-definidas
+### Escopo de variáveis
+### Variáveis variáveis
+### Variáveis de fontes externas
 
 ## Estruturas de Controle
 
