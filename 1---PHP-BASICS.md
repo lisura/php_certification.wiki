@@ -147,6 +147,8 @@ Um operador é algo que recebe um ou mais valores (ou expressões, no jargão de
 > **ATENCÂO**: A tabela mostra a precedência dos operadores, com a maior precedência no começo.
 > Operadores com a mesma precedência estão na mesma linha, nesses casos a associatividade deles decidirá qual ordem  > eles serão avaliados.
 
+Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_precedencia.php)
+
 ### Operadores Aritméticos
 
 Lembra-se da aritmética básica da escola? Estes operadores funcionam exatamente como aqueles.
@@ -169,7 +171,7 @@ Operandos de módulo são convertidos para inteiros (removendo a parte decimal) 
 
 O resultado do operador de módulo % tem o mesmo sinal do dividendo — ou seja, o resultado de $a % $b terá o mesmo sinal de $a.
 
-Exemplos:
+Exemplos: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_aritimeticos.php)
 
 ```php
 $a = 5
@@ -191,6 +193,8 @@ O operador de atribuição é representado pelo '='(Igual). Não devemos encara-
 $a = ($b = 4) + 5; // $a é igual a 9 agora e $b foi definido como 4.
 ```
 
+Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_atribuicao.php)
+
 ### Operadores bit a bit (bitwise)
 
 Operadores bit-a-bit permitem a avaliação e modificação de bits específicos em um tipo inteiro. 
@@ -207,6 +211,9 @@ Operadores bit-a-bit permitem a avaliação e modificação de bits específicos
 |$a >> $b       |Deslocamento à direita  |Desloca os bits de $a $b passos para a direita (cada passo significa "divide por dois")|
 
 > Utilize parenteses para garantir a precedência desejada. Por exemplo $a & $b == true avalia primeiro a equivalência > e depois a operação de bits, enquanto que ($a & $b) == true avalia primeiro a operação de bits e só depois a equivalência.
+
+Exemplo 1: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_bit_a_bit_1.php)
+Exemplo 2: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_bit_a_bit_2.php)
 
 ### Operadores de Comparação
 
@@ -252,7 +259,7 @@ Se você configurar uma função personalizada de manipulação de erros com set
 
 Se o recurso track_errors estiver habilitado, qualquer mensagem de erro gerada pela expressão será gravada na variável $php_errormsg. Esta variável será sobrescrita em cada erro, assim verifique-a constantemente se você quiser usá-la. 
 
-Exmplo: LINK
+Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_de_controle_de_erro.php)
 
 ### Operadores de Execução
 
@@ -282,7 +289,7 @@ O PHP suporta operadores de pré e pós-incremento e decremento no estilo C.
 |--$a            |Pré-decremento   |Decrementa $a em um, e então retorna $a.                 |
 |$a--            |Pós-decremento   |Retorna $a, e então decrementa $a em um.                 |
 
-Exemplo : LINK
+Exemplo : [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_de_incremento_decremento.php)
 
 ### Operadores Lógicos
 
@@ -320,7 +327,7 @@ $a .= 'mundo!';     // agora $a contém 'Olá mundo!'
 |$a <> $b       |Desigualdade    |TRUE se $a não é igual a $b.                                                   |
 |$a !== $b      |Não identidade  |TRUE se $a não é identico a $b.                                                |
 
-Exemplo: LINK
+Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_de_arrays.php)
 
 ###  Operadores de Tipo
 
