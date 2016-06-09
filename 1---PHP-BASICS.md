@@ -205,7 +205,7 @@ Operadores bit-a-bit permitem a avaliação e modificação de bits específicos
 |Exemplo        |Nome                    |Resultado                                                               |
 |---------------|------------------------|------------------------------------------------------------------------|
 |$a & $b        |E (AND)                 |Os bits que estão ativos tanto em $a quanto em $b são ativados.         |
-|$a | $b        |OU (OR inclusivo)       |Os bits que estão ativos em $a ou em $b são ativados.                   |
+|$a \| $b        |OU (OR inclusivo)       |Os bits que estão ativos em $a ou em $b são ativados.                   |
 |$a ^ $b        |XOR (OR exclusivo)      |Os bits que estão ativos em $a ou em $b, mas não em ambos, são ativados.|
 |~ $a           |NÃO (NOT)               |Os bits que estão ativos em $a não são ativados, e vice-versa.          |
 |$a << $b       |Deslocamento à esquerda |Desloca os bits de $a $b passos para a esquerda (cada passo significa   multiplica por dois")|
@@ -383,9 +383,75 @@ As variáveis no PHP são representadas por um cifrão ($) seguido pelo nome da 
 
 Nomes de variável seguem as mesmas regras como outros rótulos no PHP. Um nome de variável válido inicia-se com uma letra ou sublinhado, seguido de qualquer número de letras, números ou sublinhados. 
 
+Por padrão, as variáveis são sempre atribuídas por valor. Isto significa que ao atribuir uma expressão a uma variável, o valor da expressão original é copiado integralmente para a variável de destino. Isto significa também que, após atribuir o valor de uma variável a outra, a alteração de uma destas variáveis não afetará a outra. Para maiores informações sobre este tipo de atribuição, veja o capítulo em [Expressões](http://php.net/manual/pt_BR/language.expressions.php).
+
+Exemplo:
+```php
+$a = 5;
+$b = $a;
+$a = 6;
+echo "$a , $b ".PHP_EOL; // Saida: 6 , 5
+```
+
+O PHP também oferece um outro meio de atribuir valores a variáveis: atribuição por referência. Isto significa que a nova variável simplesmente referencia (em outras palavras, "torna-se um apelido para" ou "aponta para") a variável original. Alterações na nova variável afetam a original, e vice versa.
+
+Para atribuir por referência, simplesmente adicione um e-comercial (&) na frente do nome da variável que estiver sendo atribuída (variável de origem) Por exemplo, o trecho de código abaixo imprime 'My name is Bob' duas vezes:
+
+```php
+$a = 5;
+$b = &$a;
+$a = 6
+echo "$a , $b ".PHP_EOL; // Saida: 6 , 6
+```
+
+> **ATENÇÂO:** Uma observação importante a se fazer, é que somente variáveis nomeadas podem ser atribuídas por referência.
+
+```php
+$foo = 25;
+$bar = &$foo;      // Esta atribuição é válida.
+$bar = &(24 * 7);  // Inválido; referencia uma expressão sem nome.
+
+function test()
+{
+   return 25;
+}
+
+$bar = &test();    // Inválido.
+```
+
+> **DICA:** Não é necessário inicializar variáveis no PHP, contudo é uma ótima prática. 
+
+Variáveis não inicializadas tem um valor padrão de tipo dependendo do contexto no qual são usadas - padrão de booleanos é FALSE, de inteiros e ponto-flutuantes é zero, strings (por exemplo, se utilizados em echo), são definidas como vazia e arrays tornam-se um array vazio.
+
+Confiar no valor padrão de uma variável não inicializada é problemático no caso de incluir um arquivo em outro que usa uma variável de mesmo nome. E também um dos maiores riscos de segurança com register_globals habilitada. Erros de nível E_NOTICE serão emitidos no caso de ter variáveis não inicializadas, contudo não no caso de adicionar elementos a um array não inicializado. O construtor da linguagem isset() pode ser usado para detectar se uma variável não foi inicializada.
+
 Referência: [LINK](http://php.net/manual/pt_BR/language.variables.php)
 
 ### Variáveis Pré-definidas
+
+O PHP oferece um grande número de variáveis pré-definidas para qualquer script que execute. Muitas destas variáveis, entretanto, não podem ser completamente documentadas pois dependem do servidor que está sendo executado, a versão e configuração deste servidor e outros fatores. Algumas destas variáveis não estarão disponíveis quando o PHP for executado em linha de comando. 
+
+
+* Superglobais — Superglobais são variáveis nativas que estão sempre disponíveis em todos escopos
+* $GLOBALS — Referencia todas variáveis disponíveis no escopo global
+* $_SERVER — Informação do servidor e ambiente de execução
+* $_GET — HTTP GET variáveis
+* $_POST — HTTP POST variables
+* $_FILES — HTTP File Upload variáveis
+* $_REQUEST — Variáveis de requisição HTTP
+* $_SESSION — Variáveis de sessão
+* $_ENV — Environment variables
+* $_COOKIE — HTTP Cookies
+* $php_errormsg — A mensagem de erro anterior
+* $HTTP_RAW_POST_DATA — Informação não-tratada do POST
+* $http_response_header — Cabeçalhos de resposta HTTP
+* $argc — O número de argumentos passados para o script
+* $argv — Array de argumentos passados para o script
+
+> **ATENÇÂO:** No PHP 4.2.0 e versões posteriores, o valor padrão da diretiva register_globals é off. Esta é a maior modificação no PHP. Ter register_globals off afeta o conjunto de variáveis pré-definidas disponíveis no escopo global. Por exemplo, para obter a variável DOCUMENT_ROOT você usará $_SERVER['DOCUMENT_ROOT'] em vez de $DOCUMENT_ROOT, ou $_GET['id'] da URL http://www.example.com/test.php?id=3 em vez de $id, ou $_ENV['HOME'] em vez de $HOME.
+
+> **ATENÇÂO:** Mesmo que ambas variáveis, superglobais e HTTP_*_VARS existam ao mesmo tempo; não serão idênticas, então modificar uma não alterará a outra.
+
 ### Escopo de variáveis
 ### Variáveis variáveis
 ### Variáveis de fontes externas
@@ -401,4 +467,3 @@ Referência: [LINK](http://php.net/manual/pt_BR/language.variables.php)
 ## Configurações
 
 ## Performance
-
