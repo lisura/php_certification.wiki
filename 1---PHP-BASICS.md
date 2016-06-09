@@ -149,6 +149,9 @@ Referência: [LINK](http://php.net/manual/en/language.operators.php)
 > **ATENCÂO**: A tabela mostra a precedência dos operadores, com a maior precedência no começo.
 > Operadores com a mesma precedência estão na mesma linha, nesses casos a associatividade deles decidirá qual ordem  > eles serão avaliados.
 
+> ATENÇÂO:  No Exemplo provamos que a precedência de operadores aritméticos é da
+> ordem dada de acordo com a expressão.
+
 Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Operadores/operadores_precedencia.php)
 
 ### Operadores Aritméticos
