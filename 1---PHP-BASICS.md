@@ -453,6 +453,20 @@ O PHP oferece um grande número de variáveis pré-definidas para qualquer scrip
 > **ATENÇÂO:** Mesmo que ambas variáveis, superglobais e HTTP_*_VARS existam ao mesmo tempo; não serão idênticas, então modificar uma não alterará a outra.
 
 ### Escopo de variáveis
+
+O escopo de uma variável é o contexto onde foi definida. A maioria das variáveis do PHP tem somente escopo local. Este escopo local inclui os arquivos incluídos e requeridos
+
+EXEMPLO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Variaveis/variaveis_escopo.php)
+
+Uma maneira de acessar variáveis do escopo global é utilizando o array especial $GLOBALS definido pelo PHP.
+Outra maneira usando a palavra chave **global**.
+
+EXEMPLO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Variaveis/variaveis_escopo.php)
+
+
+
+
+
 ### Variáveis variáveis
 ### Variáveis de fontes externas
 
