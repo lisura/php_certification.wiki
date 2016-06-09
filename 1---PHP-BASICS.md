@@ -1,5 +1,6 @@
 # PHP BASICS
 
+
 * [Introdução](./1---PHP-BASICS##introdu%C3%A7%C3%A3o)
 * [Syntax](./1---PHP-BASICS#syntax)
 * [Operadores](./1---PHP-BASICS#operadores)
@@ -458,17 +459,91 @@ O escopo de uma variável é o contexto onde foi definida. A maioria das variáv
 
 EXEMPLO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Variaveis/variaveis_escopo.php)
 
+#### Global
 Uma maneira de acessar variáveis do escopo global é utilizando o array especial $GLOBALS definido pelo PHP.
 Outra maneira usando a palavra chave **global**.
 
 EXEMPLO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Variaveis/variaveis_escopo.php)
 
+#### STATIC
 
+Outro recurso importante do escopo de variáveis é a variável static. Uma variável estática existe somente no escopo local da função, mas não perde seu valor quando o nível de execução do programa deixa o escopo. 
 
+Exemplo:
 
+```php
+function Teste()
+{
+    $a = 0;
+    echo $a;
+    $a++;
+}
+```
+
+Essa função é inútil, já que cada vez que é chamada, define $a com o valor 0, e imprime 0. A instrução $a++ , que aumenta o valor da variável, não tem sentido já que assim que a função termina a variável $a desaparece. 
+
+```php
+function Teste()
+{
+    static $a = 0;
+    echo $a;
+    $a++;
+}
+```
+
+gora, a variável $a é inicializada apenas na primeira chamada da função e cada vez que a função test() for chamada, imprimirá o valor de $a e depois o incrementará.
+
+Variáveis estáticas fornecem uma solução para lidar com funções recursivas. Uma função recursiva é aquela chama a si mesma. Cuidados devem ser tomados quando escrever funções recursivas porque é possível que ela continue na recursão indefinidamente. Deve-se assegurar que há uma maneira adequada de terminar a recursão. A seguinte função recursiva conta até 10, utilizando a variável estática $count para saber quando parar:
+
+```php
+unction Teste()
+{
+    static $count = 0;
+
+    $count++;
+    echo $count;
+    if ($count < 10) {
+        Teste();
+    }
+    $count--;
+}
+```
 
 ### Variáveis variáveis
+
+As vezes, é conveniente possuir variáveis com nomes variáveis. Isto é, o nome de uma variável que pode ser definido e utilizado dinamicamente. 
+
+Exemplo:
+
+```php
+$a = 'hello';
+$$a = 'world';
+echo "$a ${$a}" . PHP_EOL; // Saida :"hello world"
+```
+
+Para poder utilizar variáveis variáveis com arrays, você precisa resolver um problema de ambiguidade. Isso é, se você escrever $$a[1] o interpretador precisa saber que se deseja utilizar $a[1] como uma variável ou que se deseja usar $$a como uma variável e [1] como o índice dessa variável. A sintaxe para resolver essa ambiguidade é **${$a[1]}** para o primeiro caso e **${$a}[1]**, para o segundo.
+
+Propriedades de classes também podem ser acessadas utilizando-se nomes de propriedades variáveis.
+
+Exemplo:
+
+```php
+echo $foo->$bar . "\n";
+echo $foo->{$baz[1]} . "\n";
+```
+
 ### Variáveis de fontes externas
+
+#### Formulários HTML (GET e POST) 
+
+Quando um formulário é submetido para um script PHP, a informação deste formulário estará automaticamente disponível ao script. Há algumas maneiras de acessar estas informações, por exemplo:
+
+```php
+echo $_POST['username'];
+echo $_REQUEST['username'];
+```
+
+A solicitação de uma URL com variáveis pode ser acessada pelo $_GET
 
 ## Estruturas de Controle
 
