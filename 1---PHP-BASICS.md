@@ -367,7 +367,7 @@ var_dump(!($a instanceof stdClass)); // TRUE
 Por fim, **instanceof** pode também ser usado para determinar se uma variável é um objeto instânciado de uma classe que implementa uma interface: 
 
 ```php
-nterface MyInterface
+interface MyInterface
 {
 }
 
