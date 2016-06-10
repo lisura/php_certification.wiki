@@ -237,8 +237,8 @@ Operadores de comparação, como os seus nomes implicam, permitem que você comp
 |$a > $b         |Maior que          |Verdadeiro se $a é estritamente maior que $b.                          |
 |$a <= $b        |Menor ou igual     |Verdadeiro se $a é menor ou igual a $b.                                |
 |$a >= $b        |Maior ou igual     |Verdadeiro se $a é maior ou igual a $b.                                |
-|$a <=> $b       |Spaceship (nave espacial)|Um integer menor que, igual a ou maior que zero quando $a é, respectivamente, menor que, igual a ou maior que $b. Disponível a partir do PHP 7.|
-|$a ?? $b ?? $c  |Null coalescing    |O primeiro operando da esquerda para direita que exista e não for NULL. Retorna NULL se nenhum valor estiver definifo ou se todos nulos NULL. Disponível desde o PHP 7.|
+|$a <=> $b       |Spaceship (nave espacial)|**_Um integer menor que, igual a ou maior que zero quando $a é, respectivamente, menor que, igual a ou maior que $b. Disponível a partir do PHP 7._**|
+|$a ?? $b ?? $c  |Null coalescing    |**_O primeiro operando da esquerda para direita que exista e não for NULL. Retorna NULL se nenhum valor estiver definifo ou se todos nulos NULL. Disponível desde o PHP 7._**|
 
 **Operador Ternário**
 Outro operador condicional é o operador "?:" (ou ternário). 
