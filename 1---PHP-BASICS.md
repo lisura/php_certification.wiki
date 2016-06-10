@@ -277,7 +277,7 @@ echo "<pre>$output</pre>";
 
 > **ATENCAO**:
 > O operador de execução fica desabilitado quando "safe mode está ativo ou shell_exec() está desabilitado. 
-> **OBS**: safe_mode esá descontinuado no PHP > 5.4
+> **OBS**: safe_mode está descontinuado no PHP > 5.4
 
 ### Operadores de Incremento/Decremento
 
