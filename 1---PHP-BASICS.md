@@ -601,6 +601,9 @@ $variavel = $variavel;
 // Versão usando operador ternário
 $variavel = (!isset($variavel)) ? 'valor padrão' : $variavel;
 ```
+
+Exercício: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/ifelse.php)
+
 * **SWITCH**  
 A declaração switch é similar a uma série de declarações IF na mesma expressão. Em muitos casos, se deseja comparar as mesmas variáveis (ou expressões), com diferentes valores, e executar pedaços diferentes de código dependendo de qual valor ela é igual. Esta é exatamente a serventia da declaração switch.
 Exemplo:
@@ -686,6 +689,8 @@ switch ($i) {
 }
 ```````
 
+Exemplo: [https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/switch.php](LINK)
+
 ###Loops
 
 * **WHILE**  
@@ -767,6 +772,8 @@ for($col = 'R'; $col != 'AD'; $col++) {
     echo $col.' ';
 }
 ```````
+
+Exercício: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/for.php)
 
 * **FOREACH**  
 O construtor foreach fornece uma maneira fácil de iterar sobre arrays. O foreach funciona somente em arrays e objetos, e emitirá um erro ao tentar usá-lo em uma variável com um tipo de dado diferente ou em uma variável não inicializada.
@@ -866,7 +873,7 @@ while (++$i) {
 > Nota: as mesmas regras do continue valem para o break.
 
 
-Exwercícios: Link
+Exwercícios: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/break.php)
 
 
 ## Construtor de Linguagem e Funções
