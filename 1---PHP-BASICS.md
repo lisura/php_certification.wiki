@@ -689,7 +689,7 @@ switch ($i) {
 }
 ```````
 
-Exemplo: [https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/switch.php](LINK)
+Exemplo: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/switch.php)
 
 ###Loops
 
