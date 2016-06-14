@@ -586,7 +586,7 @@ if ($a > $b) {
 }
 ```
 
-* **ELSEIF Ternário (versão reduzida)**  
+* **IFELSE Ternário (versão reduzida)**  
 É possível utilizar o operador ternário para criar um IFELSE
 Exemplo:
 
