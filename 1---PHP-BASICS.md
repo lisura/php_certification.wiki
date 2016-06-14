@@ -6,7 +6,7 @@
 * [Operadores](./1---PHP-BASICS#operadores)
 * [Variáveis](./1---PHP-BASICS#vari%C3%A1veis)
 * [Estruturas de Controle](./1---PHP-BASICS#estruturas-de-controle)
-* [Construtor de Linguagem e Funções](./1---PHP-BASICS#construtor-de-linguagem-e-fun%C3%A7%C3%B5es)
+* [Construtor de Linguagem](./1---PHP-BASICS#construtor-de-linguagem-e-fun%C3%A7%C3%B5es)
 * [Constantes](./1---PHP-BASICS#constantes)
 * [Extenções](./1---PHP-BASICS#exten%C3%A7%C3%B5es)
 * [Configurações](./1---PHP-BASICS#configura%C3%A7%C3%B5es)
@@ -840,7 +840,7 @@ A partir do PHP 5.4.0, o exemplo acima irá causar um erro do tipo E_COMPILE_ERR
 
 > Nota: continue 0; não é válido. Não é possível passar variáveis como argumento (ex., $num = 2; continue $num;).
 
-* **BREAK**
+* **BREAK**  
 break finaliza a execução da estrutura for, foreach, while, do-while ou switch atual.
 break aceita um argumento numérico opcional que diz quantas estruturas aninhadas deverá interromper. O valor padrão é 1, somente a estrutura imediata é interrompida.  
 
@@ -873,10 +873,138 @@ while (++$i) {
 > Nota: as mesmas regras do continue valem para o break.
 
 
-Exwercícios: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/break.php)
+Exercícios: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Estruturas-de-Controle/break.php)
 
+## Construtor de Linguagem
 
-## Construtor de Linguagem e Funções
+### Construtores de saída
+
+* die() e exit()  
+Construtores de linguagem equivalentes, encerram a execução do script.
+
+* echo()  
+Utilizado para exibir uma ou mais strings.
+
+echo não é uma função e não se comporta como uma função, então não é obrigatório usar parênteses. 
+
+echo também tem um sintaxe curta, onde você pode imediatamente abrir a tag com o sinal de igual. Esta sintaxe curta funciona habilitando a definição da configuração short_open_tag.
+
+`I have <?=$foo?> foo.`
+
+Exemplos: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/Construtor-de-Linguagem/echo.php)
+
+* return  
+A declaração return retorna o controle do programa para o módulo que o chamou. A execução continuará na expressão seguinte à invocação do módulo.
+
+Se chamada dentro de uma função, a declaração return terminará imediatamente sua execução, e retornará seus argumentos como valor à chamada da função. A declaração return também terminar a execução de uma declaração eval() ou um arquivo de script.
+
+Se chamada no escopo global, a execução do script corrente é finalizada. Se o arquivo de script corrente for incluído ou requerido com as funções include ou or require, o controle é passado de volta ao script que está chamando. Além disso, se o script corrente foi incluído com a função include, o valor informado ao return será retornado como o valor da chamada de include. 
+
+> **Nota**: Se nenhum parâmentro for informado, e os parênteses omitidos, NULL será retornado. Chamar return com parênteses, mas sem argumentos resultará em um erro de interpretação.  
+ Se utilizar return ($a); não se estará retornando uma variável, mas sim o resultado da expressão ($a) .  
+
+* print  
+Usado para mostrar uma string. Retorna 1, sempre.
+
+### Construtores de avaliação
+
+* empty()  
+Determina se uma variável é considerada vazia. Uma variável é considerada vazia se não existir ou seu valor é igual FALSE. A função empty() não gera um aviso se a variável não existir.
+
+O que é visto abaixo é considerado vazio:
+
+"" (uma string vazia)  
+0 (0 como um inteiro)  
+0.0 (0 como um ponto flutuante)  
+"0" (0 como uma string)  
+NULL  
+FALSE  
+array() (um array vazio)  
+$var; (uma variável declarada, mas sem valor)
+
+Exemplo:
+
+```````php
+$var = 0;
+
+// Evaluates to true because $var is empty
+if (empty($var)) {
+    echo '$var is either 0, empty, or not set at all';
+}
+
+// Evaluates as true because $var is set
+if (isset($var)) {
+    echo '$var is set even though it is empty';
+}
+```````
+
+* eval()  
+A função eval() executa a string dada no parâmetro como código PHP. eval() executa o código como se inclui-se um novo arquivo PHP.
+
+`````php
+$string = 'taça';
+$name = 'café';
+$str = 'Esta é uma $string com o meu $name nela.';
+echo $str. "\n";
+eval("\$str = \"$str\";");
+echo $str . "\n";
+`````
+
+* include e include_once  
+A declaração include inclui e avalia o arquivo informado.
+
+Os arquivos são incluídos baseando-se no caminho do arquivo informado ou, se não informado, o include_path especificado. Se o arquivo não for encontrado no include_path, a declaração include checará no diretório do script que o executa e no diretório de trabalho corrente, antes de falhar. O construtor include emitirá um aviso se não localizar o arquivo.
+
+Quando um arquivo é incluído, o código herda o escopo de variáveis da da linha que a inclusão ocorrer. Qualquer variável disponível no arquivo que incluiu estará disponível no arquivo incluído, daquela linha em diante. Entretanto, todas as funções e classes definidas no arquivo incluído estarão no escopo global.
+
+Exemplos:
+````php
+vars.php
+<?php
+
+$color = 'green';
+$fruit = 'apple';
+
+?>
+
+test.php
+<?php
+
+echo "A $color $fruit"; // A
+
+include 'vars.php';
+
+echo "A $color $fruit"; // A green apple
+
+?>
+````
+
+Manipulando Retornos: o include retorna FALSE ao falhar e emite um aviso. Inclusões bem sucedidas, ao menos que seja sobrescritas pelo arquivo incluído, retornam 1. É possível utilizar a declaração return dentro do arquivo incluído para finalizar o processamento e retornar para o arquivo que o incluiu. Além disso, é possível retornar valor a partir do arquivo incluído. Pode-se usar o valor do arquivo incluído como em uma função normal. 
+
+Pelo fato do include ser um construtor especial da linguagem, parênteses não são necessários ao redor do argumento. Tome cuidado ao comparar valores de retorno.
+
+````php
+// won't work, evaluated as include(('vars.php') == TRUE), i.e. include('')
+if (include('vars.php') == TRUE) {
+    echo 'OK';
+}
+
+// works
+if ((include 'vars.php') == TRUE) {
+    echo 'OK';
+}
+````
+
+A declaração include_once inclui e avalia o arquivo informado durante a execução do script. Este é um comportamento similar a declaração include, com a única diferença que, se o código do arquivo já foi incluído, não o fará novamente, e o include_once retornará TRUE. Como o nome sugere, o arquivo será incluído somente uma vez.
+
+* require e require_once
+
+A declaração require é idêntica a include exceto que em caso de falha também produzirá um erro fatal de nível E_COMPILE_ERROR. 
+
+### Outros Construtores
+
+* isset() e unset()
+
 
 ## Constantes
 
