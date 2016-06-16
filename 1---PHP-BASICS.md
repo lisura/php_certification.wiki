@@ -1091,7 +1091,7 @@ var_dump( array_key_exists('hello', $a) ); // TRUE
 > **Aviso** isset() somente funciona com variáveis, passando qualquer outra coisa resultará em um erro do analisador. Para verificar se constantes estão definidas, use a função defined().
 
 * **unset()**  
-unset() destrói a variável especificada. unset() aceita apenas variáveis, mas não [e necessário verificá-las antes.
+unset() destrói a variável especificada. unset() aceita apenas variáveis, mas não é necessário verificá-las antes.
 
 Exemplos:
 
@@ -1208,13 +1208,13 @@ list($a[0], $a[1], $a[2]) = $info;
 var_dump($a);
 ````
 
-> **Atençãp** A função list() assinala os valores começando pelos parâmetros da direita. Se você está usando variáveis normais, então não precisa se preocupar com esse detalhe. Mas se você está usando arrays com índices você normalmente iria esperar que a ordem dos índices no array fosse da esquerda para a direita, mas não é isso que acontece. O índice é criado na ordem reversa.  
+> **Atenção** A função list() assinala os valores começando pelos parâmetros da direita. Se você está usando variáveis normais, então não precisa se preocupar com esse detalhe. Mas se você está usando arrays com índices você normalmente iria esperar que a ordem dos índices no array fosse da esquerda para a direita, mas não é isso que acontece. O índice é criado na ordem reversa.  
 
 > **Nota** list() funciona somente com arrays numéricos e espera que esses índices comecem de 0 (zero).
 
 ## Constantes
 
-## Extenções
+## Extensões
 
 ## Configurações
 
