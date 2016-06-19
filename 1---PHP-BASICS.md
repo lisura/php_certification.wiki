@@ -1278,6 +1278,8 @@ O PHP fornece um grande número de constantes predefinidas para qualquer script 
 | \__METHOD__	| O nome do método da classe. |
 | \__NAMESPACE__	| O nome do namespace corrente. |
 
+Exercícios: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/constantes/constantes_magicas.php)
+
 ## Extensões
 
 ## Configurações
