@@ -1278,9 +1278,163 @@ O PHP fornece um grande número de constantes predefinidas para qualquer script 
 | \__METHOD__	| O nome do método da classe. |
 | \__NAMESPACE__	| O nome do namespace corrente. |
 
+###Namespace  
+Namespaces são uma forma de encapsular itens.
+
+No mundo do PHP, namespaces são projetados para resolver dois problemas que os autores de bibliotecas e aplicações encontrar ao criar elementos de código reutilizáveis, como classes ou funções:  
+1. Conflito de nomes entre código que você criar, e PHP classes / funções / constantes internas ou de terceiros classes / funções / constantes.  
+2. Capacidade de criar alias (ou encurtar) Nomes_Extra_Longos, de atenuar o primeiro problema, melhorando a legibilidade do código-fonte.  
+
+Exemplo:  
+````php
+namespace my\name;
+
+class MyClass {}
+function myfunction() {}
+const MYCONST = 1;
+
+$a = new MyClass;
+$c = new \my\name\MyClass;
+
+$a = strlen('hi');
+
+$d = namespace\MYCONST; 
+      
+$d = __NAMESPACE__ . '\MYCONST';
+echo constant($d);
+````  
+
+* **Definindo Namepspaces**  
+Embora qualquer código PHP válido pode ser contido dentro de um espaço de nomes, apenas os seguintes tipos de código são afetados por namespaces: classes (incluindo resumos e traços), interfaces, funções e constantes.  
+
+Namespaces são declaradas usando a palavra-chave namespace. Um arquivo que contém um espaço para nome deve declarar o namespace na parte superior do arquivo antes de qualquer outro código. 
+Exemplo:  
+````php
+namespace MyProject;
+namespace MyProject\Sub\Level; //sub namespace
+
+const CONNECT_OK = 1;
+class Connection { /* ... */ }
+function connect() { /* ... */ }
+````  
+
+````php
+<html>
+<?php
+namespace MyProject; // fatal error - namespace must be the first statement in the script
+```` 
+
+Para declarar mais de um namespace em um arquivo, é recomendado:  
+````php
+<?php
+namespace MyProject {
+
+const CONNECT_OK = 1;
+class Connection { /* ... */ }
+function connect() { /* ... */  }
+}
+
+namespace AnotherProject {
+
+const CONNECT_OK = 1;
+class Connection { /* ... */ }
+function connect() { /* ... */  }
+}
+````  
+
+* **Importando\Criando Alias**
+
+A capacidade de se referir a um nome totalmente qualificado externo com um alias, ou importação, é uma característica importante de namespaces. Isto é semelhante à capacidade dos sistemas de arquivos baseados em UNIX para criar links simbólicos para um arquivo ou para um diretório.  
+
+Para criar um alias, utiliza-se use. Exemplo:  
+````php
+namespace foo;
+use My\Full\Classname as Another;
+
+// this is the same as use My\Full\NSname as NSname
+use My\Full\NSname;
+
+// importing a global class
+use ArrayObject;
+
+$obj = new namespace\Another; // instantiates object of class foo\Another
+$obj = new Another; // instantiates object of class My\Full\Classname
+NSname\subns\func(); // calls function My\Full\NSname\subns\func
+$a = new ArrayObject(array(1)); // instantiates object of class ArrayObject
+// without the "use ArrayObject" we would instantiate an object of class foo\ArrayObject
+func(); // calls function My\Full\functionName
+echo CONSTANT; // echoes the value of My\Full\CONSTANT
+````  
+
+A importação é realizada em tempo de compilação, e assim não afeta classe dinâmica, função ou nomes de constantes.  
+````php  
+use My\Full\Classname as Another, My\Full\NSname;
+
+$obj = new Another; // instantiates object of class My\Full\Classname
+$a = 'Another';
+$obj = new $a;      // instantiates object of class Another
+````  
+
+````php
+$obj = new Another; // instantiates object of class My\Full\Classname
+$obj = new \Another; // instantiates object of class Another
+$obj = new Another\thing; // instantiates object of class My\Full\Classname\thing
+$obj = new \Another\thing; // instantiates object of class Another\thing
+````  
+
+* **Espaço Global**  
+Sem definição de namespace, todas as definições de classe e função são colocados no espaço global.  
+Exemplo:  
+````php 
+namespace A\B\C;
+
+/* This function is A\B\C\fopen */
+function fopen() { 
+     /* ... */
+     $f = \fopen(...); // call global fopen
+     return $f;
+} 
+````  
+
+Dentro de um namespace, quando o PHP encontra um nome não qualificado em um nome de classe, função ou contexto constante, ele os resolve com prioridades diferentes. Os nomes de classe são sempre resolvidos para o nome do namespace atual.  
+Exemplo:  
+````php
+namespace A\B\C;
+class Exception extends \Exception {}
+
+$a = new Exception('hi'); // $a is an object of class A\B\C\Exception
+$b = new \Exception('hi'); // $b is an object of class Exception
+
+$c = new ArrayObject; // fatal error, class A\B\C\ArrayObject not found
+````  
+
+Para as funções e constantes, o PHP irá buscar funções e constantes globais, se o namespace não existir.  
+Exemplo: 
+````php
+namespace A\B\C;
+
+const E_ERROR = 45;
+function strlen($str)
+{
+    return \strlen($str) - 1;
+}
+
+echo E_ERROR, "\n"; // prints "45"
+echo INI_ALL, "\n"; // prints "7" - falls back to global INI_ALL
+
+echo strlen('hi'), "\n"; // prints "1"
+if (is_array('hi')) { // prints "is not array"
+    echo "is array\n";
+} else {
+    echo "is not array\n";
+}
+````
+
 Exercícios: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/PHP_BASICO/constantes/constantes_magicas.php)
 
-## Extensões
+## Extensões  
+
+
 
 ## Configurações
 
