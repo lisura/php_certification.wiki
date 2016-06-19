@@ -1212,7 +1212,71 @@ var_dump($a);
 
 > **Nota** list() funciona somente com arrays numéricos e espera que esses índices comecem de 0 (zero).
 
-## Constantes
+## Constantes  
+Uma constante é um identificador para um valor único. Como o nome sugere, esse valor não pode mudar durante a execução do script (exceto as constantes mágicas, que não são constantes de verdade). As constantes são case-sensitive por padrão. Por convenção, identificadores de constantes são sempre em maiúsculas.
+
+Exemplos:
+
+````php
+// Nomes de constantes válidos
+define("FOO",     "alguma coisa");
+define("FOO2",    "alguma outra coisa");
+define("FOO_BAR", "alguma coisa mais");
+
+// Nomes de constantes inválidas
+define("2FOO",    "alguma coisa");
+
+// Isto é válido, mas deve ser evitado:
+// O PHP pode vir a fornercer uma constante mágica
+// que danificará seu script
+define("__FOO__", "alguma coisa");
+````
+
+Como as superglobals, o escopo de uma constante é global. Você pode acessar constantes de qualquer lugar em seu script sem se preocupar com o escopo.
+
+No PHP é possível definir as constantes de duas maneiras distintas:  
+````php
+const FOO = 'BAR';
+define('FOO', 'BAR');
+````
+
+A diferença fundamental entre essas duas formas é que const define constantes em tempo de compilação, enquanto que define() os define em tempo de execução. Isso faz com que a const tenha algumas desvantagens.  
+````php
+if (...) {
+    const FOO = 'BAR';    // invalid
+}
+// but
+if (...) {
+    define('FOO', 'BAR'); // valid
+}
+````
+
+Usando define(), é possível gerá-las e validá-las em execução. Exemplo:  
+````php
+if (!defined('FOO')) {
+    define('FOO', 'BAR');
+}
+````
+
+const aceita apenas valores como numeros, string ou outra constante como true, false, null, __FILE__ ; enquanto que define() aceitam valores e expressões. Arrays não são suportados por nenhuma das duas. Exemplos:  
+````php
+const BIT_5 = 1 << 5;    // valid since PHP 5.6, invalid previously
+define('BIT_5', 1 << 5); // always valid
+````
+
+###Constantes Mágicas  
+O PHP fornece um grande número de constantes predefinidas para qualquer script que execute. A maioria dessas constantes, entretanto, são criadas por várias extensões, e estarão presentes somente quando essas extensões estiverem disponíveis, tanto por carregamento dinâmico quanto por compilação direta.
+
+|Nome             |Descrição                                                                                            |
+|-----------------|-----------------------------------------------------------------------------------------------------|
+| \__LINE__	  | O número da linha corrente do arquivo.                                                              |
+| \__FILE__	  | O caminho completo e nome do arquivo com links simbólicos resolvidos. Se utilizado dentro de um include, o nome do arquivo incluído será retornado. |
+| \__DIR__	  | O diretório do arquivo. Se usado dentro de um include, o diretório do arquivo incluído é retornado. É equivalente a dirname(\__FILE__). O nome do diretório não possui barra no final, a não ser que seja o diretório raiz. |
+| \__FUNCTION__   | O nome da função.                                                                                 |
+| \__CLASS__	  | O nome da classe. O nome da classe inclui o namespace em que foi declarado (por exemplo, Foo\Bar). Note que a partir do PHP 5.4, \__CLASS__ também funcionará em traits. Quando utilizada em um método trait, \__CLASS__ é o nome da classe que está utilizando a trait. |
+| \__TRAIT__	| O nome do trait. O nome do trait inclui o namespace em que foi declarado (por exemplo, Foo\Bar). |
+| \__METHOD__	| O nome do método da classe. |
+| __NAMESPACE__	| O nome do namespace corrente. |
 
 ## Extensões
 
