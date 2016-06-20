@@ -1039,6 +1039,18 @@ A declaração include_once inclui e avalia o arquivo informado durante a execu�
 
 A declaração require é idêntica a include exceto que em caso de falha também produzirá um erro fatal de nível E_COMPILE_ERROR. 
 
+````php
+// o código abaixo imprime o FATAL_ERROR na tela caso o arquivo vars.php não seja localizado
+if (require('vars.php') == TRUE) {
+    echo 'OK';
+}
+
+// o código abaixo suprime o erro, no entanto encerra a execução do script devido ao FATAL_ERROR
+if ((@require 'vars.php') == TRUE) {
+    echo 'OK';
+}
+````
+
 ### Outros Construtores
 
 * isset()
