@@ -51,19 +51,19 @@ Funções que operam em textos podem ter que fazer certas suposições sobre com
 
 EX:
 
-1 - substr(), strpos(), strlen() ou strcmp(): assumem que a string foi codificada em alguma (qualquer) codificação de byte único. Elas trabalham com o byte e não se importam com o tipo de codificação;
+1 - **substr()**, **strpos()**, **strlen()** ou **strcmp()**: assumem que a string foi codificada em alguma (qualquer) codificação de byte único. Elas trabalham com o byte e não se importam com o tipo de codificação;
 
-2 -  htmlentities() e maioria das funções da extensão mbstring:possivelmente elas assumem um padrão se nenhuma informação lhes for passada
+2 -  **htmlentities()** e maioria das funções da extensão **mbstring**: possivelmente elas assumem um padrão se nenhuma informação lhes for passada
 
-3 - strcasecmp(), strtoupper() e ucfirst(): utilizam o idioma atual setado no "setlocale()", mas elas operam byte-a-byte. Então o que tem que ser garantido é que a codificação de entrada tem que ser igual ao de saída.
+3 - **strcasecmp()**, **strtoupper()** e **ucfirst()**: utilizam o idioma atual setado no "setlocale()", mas elas operam byte-a-byte. Então o que tem que ser garantido é que a codificação de entrada tem que ser igual ao de saída.
 
-4 - Na maioria das funções das extensões intl e PCRE: assume que a string esteja utilizando uma codificação específica, geralmente UTF-8
+4 - Na maioria das funções das extensões **intl** e **PCRE**: assume que a string esteja utilizando uma codificação específica, geralmente UTF-8
 
 intl : Internationalization Functions
 
 PCRE : Expressões Regulares
 
-5 - utf8_decode() assume a codificação UTF-8 e utf8_encode() assume a codificação ISO-8859-1
+5 - **utf8_decode()** assume a codificação UTF-8 e **utf8_encode()** assume a codificação ISO-8859-1
 
 Referência: [LINK](http://php.net/manual/pt_BR/language.types.string.php#language.types.string.details)
 
