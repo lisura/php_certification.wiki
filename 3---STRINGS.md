@@ -59,9 +59,9 @@ EX:
 
 4 - Na maioria das funções das extensões **intl** e **PCRE**: assume que a string esteja utilizando uma codificação específica, geralmente UTF-8
 
-intl : Internationalization Functions
+> **intl** : Internationalization Functions
 
-PCRE : Expressões Regulares
+> **PCRE** : Expressões Regulares
 
 5 - **utf8_decode()** assume a codificação UTF-8 e **utf8_encode()** assume a codificação ISO-8859-1
 
