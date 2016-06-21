@@ -41,6 +41,14 @@ Esta natureza do tipo string explica o motivo de não haver o tipo "byte" dispon
 
 >algumas funções, mencionadas neste manual como não “binary safe”, podem repassar as strings para bibliotecas que ignorem os dados após o byte nulo
 
+```php
+$str = "abc\x00abc";
+echo strlen($str); // => 7
+echo ' -- '; // separador
+$str = 'abc\x00abc';
+echo strlen($str); // => 10
+```
+
 **Codificação:** a string poderá ser codificada em qualquer forma que o arquivo de script estiver codificado. Se o script estiver em ISO-8859-1, então a string vai ser codificada em ISO-8859-1. 
 
 > Não ocorre caso o Zend Multibyte estiver ativado. Neste caso, o script pode ser escrito em uma codificação arbitrária (que é declarada explicitamente ou é detectada) e então convertida em um codificação interna, a qual será a codificação utilizada nas strings literais.
@@ -76,6 +84,16 @@ Uma string literal pode ser especificada de quatro formas diferentes.
 + sintaxe nowdoc (desde o PHP 5.3.0)
 
 ### aspas simples
+
+A maneira mais simples de se especificar uma string é delimitá-la entre aspas simples (o caractere ').
+
+Para especificar um apóstrofo, escape-o com uma contrabarra (\). Para especificar uma contrabarra literal, dobre-a (\\). Todas as outras ocorrências da contrabarra serão tratadas como uma contrabarra literal: isso significa que outras sequências de escape que se esteja acostumado a utilizar, como \r ou \n, serão literalmente impressas em vez de ter qualquer significado especial
+
+```php
+// => $php /var/www/php_certification/Examples/STRINGS/string_aspas_simples.php
+$string = 'Uso livre de \'  \r ou \n ou \ ou \\ ';
+echo $string.PHP_EOL;
+```
 
 ### aspas duplas
 
