@@ -1316,10 +1316,10 @@ $d = __NAMESPACE__ . '\MYCONST';
 echo constant($d);
 ````  
 
-* **Definindo Namepspaces**  
-Embora qualquer código PHP válido pode ser contido dentro de um espaço de nomes, apenas os seguintes tipos de código são afetados por namespaces: classes (incluindo resumos e traços), interfaces, funções e constantes.  
+* **Definindo Namespaces**  
+Embora qualquer código PHP válido pode ser contido dentro de um namespace, apenas os seguintes tipos de código são afetados por namespaces: classes (incluindo underlines e traços), interfaces, funções e constantes.  
 
-Namespaces são declaradas usando a palavra-chave namespace. Um arquivo que contém um espaço para nome deve declarar o namespace na parte superior do arquivo antes de qualquer outro código. 
+Namespaces são declaradas usando a palavra-chave namespace. Um arquivo que contém um namespace deve declarar o namespace na parte superior do arquivo antes de qualquer outro código. 
 Exemplo:  
 ````php
 namespace MyProject;
