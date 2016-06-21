@@ -1,7 +1,7 @@
 # STRINGS
 
 * [Introdução](./3---STRINGS##introdu%C3%A7%C3%A3o)
-* [Quoting](./3---STRINGS#Quoting)
+* [Quoting](./3---STRINGS#Quoting HEREDOC & NOWDOC)
 * [HEREDOC & NOWDOC](./3---STRINGS#operadores)
 * [Matching](./3---STRINGS#vari%C3%A1veis)
 * [Extracting](./3---STRINGS#estruturas-de-controle)
@@ -93,9 +93,31 @@ Para especificar um apóstrofo, escape-o com uma contrabarra (\). Para especific
 // => $php /var/www/php_certification/Examples/STRINGS/string_aspas_simples.php
 $string = 'Uso livre de \'  \r ou \n ou \ ou \\ ';
 echo $string.PHP_EOL;
+$justDo = ' shake';
+$string = 'Do the Harlem $justDo';
+echo $string.PHP_EOL;
+$string = 'Do the Harlem \$justDo';
+echo $string.PHP_EOL;
 ```
 
 ### aspas duplas
+
+Se a string for delimitada entre aspas duplas ("), o PHP irá interpretar mais sequências de escape como caracteres especiais:
+
+Sequências | Significado
+--- | ---
+\n | fim de linha (LF ou 0x0A (10) em ASCII)
+\r | retorno de carro (CR ou 0x0D (13) em ASCII)
+\t | TAB horizontal (HT ou 0x09 (9) em ASCII)
+\v | TAB vertical (VT ou 0x0B (11) em ASCII) (desde o PHP 5.2.5)
+\e | escape (ESC or 0x1B (27) em ASCII) (desde o PHP 5.4.4)
+\f | form feed (FF ou 0x0C (12) em ASCII) (desde o PHP 5.2.5)
+\\ | contrabarra ou barra invertida
+\$ | sinal de cifrão
+\" | aspas duplas
+\[0-7]{1,3} | a sequência de caracteres correspondente a expressão regular é um caractere em notação octal, que silenciosamente é extravasada para caber em um byte (e.g. "\400" === "\000")
+\x[0-9A-Fa-f]{1,2} | a sequência de caracteres correspondente a expressão regular é um caractere em notação hexadecimal
+\u{[0-9A-Fa-f]+} | a sequência de caracteres correspondente a expressão regular é um código Unicode, que será impresso como uma string que representa um código UTF-8 (adicionado no PHP 7.0.0)
 
 ### sintaxe heredoc
 
