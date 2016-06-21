@@ -85,7 +85,7 @@ Uma string literal pode ser especificada de quatro formas diferentes.
 
 ### aspas simples
 
-A maneira mais simples de se especificar uma string é delimitá-la entre aspas simples (o caractere ').
+A maneira mais simples de se especificar uma string é delimitá-la entre aspas simples (').
 
 Para especificar um apóstrofo, escape-o com uma contrabarra (\). Para especificar uma contrabarra literal, dobre-a (\\). Todas as outras ocorrências da contrabarra serão tratadas como uma contrabarra literal: isso significa que outras sequências de escape que se esteja acostumado a utilizar, como \r ou \n, serão literalmente impressas em vez de ter qualquer significado especial
 
@@ -102,7 +102,7 @@ echo $string.PHP_EOL;
 
 ### aspas duplas
 
-Se a string for delimitada entre aspas duplas ("), o PHP irá interpretar mais sequências de escape como caracteres especiais:
+Se a string for delimitada entre aspas duplas ("), o PHP irá interpretar mais sequências de escape como caracteres especiais conforme a tabela:
 
 Sequências | Significado
 --- | ---
@@ -118,6 +118,9 @@ Sequências | Significado
 \[0-7]{1,3} | a sequência de caracteres correspondente a expressão regular é um caractere em notação octal, que silenciosamente é extravasada para caber em um byte (e.g. "\400" === "\000")
 \x[0-9A-Fa-f]{1,2} | a sequência de caracteres correspondente a expressão regular é um caractere em notação hexadecimal
 \u{[0-9A-Fa-f]+} | a sequência de caracteres correspondente a expressão regular é um código Unicode, que será impresso como uma string que representa um código UTF-8 (adicionado no PHP 7.0.0)
+
+Como com as strings entre aspas simples, escapar qualquer outro caractere resultará em uma contrabarra sendo impressa.
+
 
 ### sintaxe heredoc
 
