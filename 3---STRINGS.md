@@ -67,11 +67,23 @@ EX:
 
 Referência: [LINK](http://php.net/manual/pt_BR/language.types.string.php#language.types.string.details)
 
-## Quoting
+## Quoting, HEREDOC & NOWDOC
+Uma string literal pode ser especificada de quatro formas diferentes.
+
++ aspas simples
++ aspas duplas
++ sintaxe heredoc
++ sintaxe nowdoc (desde o PHP 5.3.0)
+
+### aspas simples
+
+### aspas duplas
+
+### sintaxe heredoc
+
+### sintaxe nowdoc
 
 
-
-## HEREDOC & NOWDOC
 
 ## Matching
 
