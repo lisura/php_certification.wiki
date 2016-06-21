@@ -1,8 +1,8 @@
 # DATA FORMATS AND TYPES
 
 
-* [Introdução](./1---DATA-FORMATS-AND-TYPES##introdu%C3%A7%C3%A3o)
-* [Extensão](./1---DATA-FORMATS-AND-TYPES#extens%C3%A7%C3%A3o)
+* [Introdução](./2---DATA-FORMATS-AND-TYPES##introdu%C3%A7%C3%A3o)
+* [Extensão](./2---DATA-FORMATS-AND-TYPES#extens%C3%A7%C3%A3o)
 
 
 ***
