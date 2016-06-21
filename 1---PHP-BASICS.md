@@ -1270,7 +1270,7 @@ if (!defined('FOO')) {
 }
 ````
 
-const aceita apenas valores como numeros, string ou outra constante como true, false, null, __FILE__ ; enquanto que define() aceitam valores e expressões. Arrays não são suportados por nenhuma das duas. Exemplos:  
+const aceita apenas valores como numeros, string ou outra constante como true, false, null, \__FILE__ ; enquanto que define() aceitam valores e expressões. Arrays não são suportados por nenhuma das duas. Exemplos:  
 ````php
 const BIT_5 = 1 << 5;    // valid since PHP 5.6, invalid previously
 define('BIT_5', 1 << 5); // always valid
