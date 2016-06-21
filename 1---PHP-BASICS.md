@@ -8,7 +8,7 @@
 * [Estruturas de Controle](./1---PHP-BASICS#estruturas-de-controle)
 * [Construtor de Linguagem](./1---PHP-BASICS#construtor-de-linguagem)
 * [Constantes](./1---PHP-BASICS#constantes)
-* [Extenções](./1---PHP-BASICS#exten%C3%A7%C3%B5es)
+* [Extensões](./1---PHP-BASICS#exten%C3%A7%C3%B5es)
 * [Configurações](./1---PHP-BASICS#configura%C3%A7%C3%B5es)
 * [Performance](./1---PHP-BASICS#performance)
 
