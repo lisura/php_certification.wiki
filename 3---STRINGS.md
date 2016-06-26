@@ -35,7 +35,7 @@ var_dump((array) $a[0]);
 // Return string(17) "S"
 ```
 
-Não existem limitações sobre a composição dos valores da string; em particular, bytes com valor 0 (“NUL bytes”) são permitidos em qualquer lugar da string.
+Não existem limitações sobre a composição dos valores da string; em particular, bytes com valor 0 (“NULL bytes”) são permitidos em qualquer lugar da string.
 
 Esta natureza do tipo string explica o motivo de não haver o tipo "byte" disponível no PHP – as strings assumem este papel. Funções que não retornam nenhuma informação textual – por exemplo, dados arbitrários lidos de um socket de rede – continuarão retornando strings.
 
@@ -90,7 +90,7 @@ A maneira mais simples de se especificar uma string é delimitá-la entre aspas 
 Para especificar um apóstrofo, escape-o com uma contrabarra (\). Para especificar uma contrabarra literal, dobre-a (\\). Todas as outras ocorrências da contrabarra serão tratadas como uma contrabarra literal: isso significa que outras sequências de escape que se esteja acostumado a utilizar, como \r ou \n, serão literalmente impressas em vez de ter qualquer significado especial
 
 ```php
-// => $php /var/www/php_certification/Examples/STRINGS/string_aspas_simples.php
+// => $php string_aspas_simples.php
 $string = 'Uso livre de \'  \r ou \n ou \ ou \\ ';
 echo $string.PHP_EOL;
 $justDo = ' shake';
