@@ -121,10 +121,68 @@ Sequências | Significado
 
 Como com as strings entre aspas simples, escapar qualquer outro caractere resultará em uma contrabarra sendo impressa.
 
+O recurso mais importante de strings delimitadas por aspas duplas é o fato de que nomes de variáveis serão expandidos.
+
 
 ### sintaxe heredoc
 
 ### sintaxe nowdoc
+
+#### Interpretação de variáveis
+
+Quando uma string é especificada dentro de aspas duplas ou heredoc, as variáveis são interpretadas dentro delas.
+
+Há dois tipos de sintaxe: uma simples e um complexa. A sintaxe simples é a mais comum e conveniente. A sintaxe complexa pode ser reconhecida pelas chaves envolvendo a expressão.
+
+##### Sintaxe Simples
+
+Se um sinal de cifrão ($) for encontrado, o interpretador tentará obter tantos identificadores quantos forem possíveis para formar um nome de variável válido. Envolva o nome da variável com chaves para especificar explicitamente o fim do nome.
+
+Similarmente, um índice de array ou uma propriedade de um objeto podem ser interpretados. Com índices de arrays, o fechamento de colchetes (]) marca o final do índice. A mesma regra aplica-se a propriedade de objetos, assim como para variáveis simples.
+
+```php
+//alem do exemplo em php
+$juice = "apple";
+echo "He drank some $juice juice.".PHP_EOL;
+// Invalid. "s" is a valid character for a variable name, but the variable is $juice.
+echo "He drank some juice made of $juices.";
+// Valid. Explicitly specify the end of the variable name by enclosing it in braces:
+echo "He drank some juice made of ${juice}s."
+
+//outro exemplo
+$juices = array("apple", "orange", "koolaid1" => "purple");
+echo "He drank some $juices[0] juice.".PHP_EOL;
+echo "He drank some $juices[1] juice.".PHP_EOL;
+echo "He drank some $juices[koolaid1] juice.".PHP_EOL;
+class people {
+    public $john = "John Smith";
+    public $jane = "Jane Smith";
+    public $robert = "Robert Paulsen";
+    public $smith = "Smith";
+}
+$people = new people();
+echo "$people->john drank some $juices[0] juice.".PHP_EOL;
+echo "$people->john then said hello to $people->jane.".PHP_EOL;
+echo "$people->john's wife greeted $people->robert.".PHP_EOL;
+echo "$people->robert greeted the two $people->smiths."; // Won't work
+```
+
+##### Sintaxe complexa (chaves)
+
+Isto não é chamado sintaxe complexa porque a sintaxe é complexa, mas sim para utilização de expressões complexas.
+
+Qualquer variável escalar, elemento de um array ou propriedade de um objeto com uma representação de uma string pode ser incluída com essa sintaxe. Simplesmente escreva a expressão da mesma forma como apareceria fora da string e então coloque-o entre { e }. Já que que { não pode escapado, esta sintaxe será somente reconhecida quando o $ seguir, imediatamente, o {. Use {\$ para obter um literal {$. 
+
+====> montar exemplo para ilustrar o caso acima
+
+Também é possível acessar propriedades de classes usando variáveis que contêm strings utilizando esta sintaxe.
+
+====> montar outro exemplos
+
+> Funções, chamadas a métodos, variáveis estáticas de classe e constantes de classe dentro de {$} funcionam desde o PHP 5. Entretanto, o valor acessado deverá ser interpretado como o nome de uma variável no escopo em que a string está definida. Utilizar somente chaves ({}) não funcionará para acessar os valores de retorno de funções ou métodos nem os valores de constantes da classe ou variáveis estáticas da classe.
+
+====> montar exemplos
+
 
 
 
