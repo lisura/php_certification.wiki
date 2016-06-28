@@ -7,14 +7,6 @@
 * [Manipuladores de Eventos](./2---DATA-FORMATS-AND-TYPES#manipuladores-de-eventos)
 * [Funções do XML Parser](./2---DATA-FORMATS-AND-TYPES#fun%C3%A7%C3%B5es-do-xml-parser)
 * [Constantes Pré-definidas](./2---DATA-FORMATS-AND-TYPES#constantes-pre-definidas)
-**SimpleXML**
-**DOM**
-**SOAP**
-**REST**
-**JSON & AJAX**
-**Date & Time**
-
-***
 
 ## XML
 
@@ -497,27 +489,3 @@ XML_OPTION_CASE_FOLDING (integer)
 XML_OPTION_TARGET_ENCODING (integer)
 XML_OPTION_SKIP_TAGSTART (integer)
 XML_OPTION_SKIP_WHITE (integer)
-
-## SimpleXML
-
-## Introdução
-
-## DOM
-
-## Introdução
-
-## SOAP
-
-## Introdução
-
-## REST
-
-## Introdução
-
-## JSON & AJAX
-
-## Introdução
-
-## Date & Time
-
-## Introdução
