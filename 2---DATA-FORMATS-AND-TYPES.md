@@ -1,18 +1,24 @@
 # DATA FORMATS AND TYPES
 
 **XML**
-* [Introdução](./2---DATA-FORMATS-AND-TYPES##introdu%C3%A7%C3%A3o)
+* [Introdução](./2---DATA-FORMATS-AND-TYPES#introdu%C3%A7%C3%A3o)
 * [Extensão](./2---DATA-FORMATS-AND-TYPES#xml-parser)
 * [Codificação](./2---DATA-FORMATS-AND-TYPES#codifica%C3%A7%C3%A3o)
 * [Manipuladores de Eventos](./2---DATA-FORMATS-AND-TYPES#manipuladores-de-eventos)
 * [Funções do XML Parser](./2---DATA-FORMATS-AND-TYPES#fun%C3%A7%C3%B5es-do-xml-parser)
-
+* [Constantes Pré-definidas](./2---DATA-FORMATS-AND-TYPES#constantes-pre-definidas)
+**SimpleXML**
+**DOM**
+**SOAP**
+**REST**
+**JSON & AJAX**
+**Date & Time**
 
 ***
 
 ## XML
 
-### Introdução
+## Introdução
 
 ### Definição
 
@@ -96,7 +102,9 @@ Este manipulador é chamado quando o analisador XML encontra uma referência par
 
 ## Funções do XML Parser
 
-### xml_parser_create
+### Funções básicas para análise
+
+**xml_parser_create**
 
 ```php 
 resource xml_parser_create ([ string $encoding ] )
@@ -117,7 +125,7 @@ $xmlparser = xml_parser_create("ISO-8859-1"); //parser agora em ISO-8859-1
 xml_parser_free($xmlparser);
 ```
 
-### xml_parse
+**xml_parse**
 
 ```php 
 int xml_parse ( resource $parser , string $data [, bool $is_final = false ] )
@@ -139,7 +147,7 @@ while ($data=fread($fp,4096))
 xml_parser_free($parser);
 ```
 
-### xml_parser_create_ns
+**xml_parser_create_ns**
 
 ```php 
 resource xml_parser_create_ns ([ string $encoding [, string $separator = ":" ]] )
@@ -159,7 +167,7 @@ xml_parser_free($xmlparser);
 ?>
 ```
 
-### xml_parser_free
+**xml_parser_free**
 
 ```php 
 bool xml_parser_free ( resource $parser )
@@ -175,7 +183,7 @@ xml_parser_free($xmlparser);
 ?>
 ```
 
-### xml_set_element_handler
+**xml_set_element_handler**
 
 ```php 
 bool xml_set_element_handler ( resource $parser , callable $start_element_handler , callable $end_element_handler )
@@ -199,7 +207,7 @@ Onde $name é o nome do elemento.
 > Nota: Os nomes dos elementos e as chaves dos atributos estão em maiúsculo por causa do **case_folded** que está ativado por padrão no analisador XML. Com isso, os nomes estarão sempre em maiúsculo. Isso pode ser desativado através da função xml_parser_set_option() que veremos mais adiante.
 
 
-### xml_set_character_data_handler
+**xml_set_character_data_handler**
 
 ```php 
 bool xml_set_character_data_handler ( resource $parser , callable $handler )
@@ -212,7 +220,7 @@ A função deve conter a seguinte estrutura:
 handler ( resource $parser , string $data )
 ```
 
-### xml_parser_set_option
+**xml_parser_set_option**
 
 ```php 
 bool xml_parser_set_option ( resource $parser , int $option , mixed $value )
@@ -227,7 +235,7 @@ Define uma opção de um analisador XML. Retorna TRUE em sucesso, FALSE em falha
 |XML_OPTION_SKIP_WHITE     |Integer                 |Se irá pular valores constituídos por espaços em branco. (1=TRUE, 0=FALSE)            |
 |XML_OPTION_TARGET_ENCODING|String                  |Define qual codificação será usada neste analisador XML. Por pradrão, é definido com a mesma codificação usada pelo xml_parser_create(). Codificações suportadas são ISO-8859-1, US-ASCII e UTF-8.|
 
-### xml_parser_get_option
+**xml_parser_get_option**
 
 ```php 
 mixed xml_parser_get_option ( resource $parser , int $option )
@@ -236,20 +244,51 @@ mixed xml_parser_get_option ( resource $parser , int $option )
 Recupera o valor de uma opção de um analisador XML. Retorna o valor da opção em sucesso, FALSE em falha.
 
 
-EXERCÍCIOS: [LINK1](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse.php), [LINK2](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_ns.php), [LINK3](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt.php) e [LINK4](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt2.php)
+EXERCÍCIOS: [LINK1](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse.php), [LINK2](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_ns.php) e [LINK3](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt.php)
 
-### utf8_decode / utf8_encode 
-Decodifica de UTF8 para ISO-8859-1 / codifica de ISO-8859-1 para UTF8. Retorna a string convertida ou FALSE em caso de erro/falha.
+### Tratamento de erros e localização do analisador
+
+**xml_get_current_byte_index**
+
+```php 
+int xml_get_current_byte_index ( resource $parser )
+```
+
+Retorna o índice atual de byte do analisador XML, ou FALSE em caso de erro/falha.
+
+> Nota: Esta função retorna o indíce de acordo com o texto em codificação UTF-8, independente da codificação do texto de input.
+
+**xml_get_current_column_number**
+
+```php 
+int xml_get_current_column_number ( resource $parser )
+```
+
+Retorna o número da coluna onde o analisador XML se encontra, ou FALSE em caso de erro/falha.
+
+**xml_get_current_line_number**
+
+```php 
+int xml_get_current_line_number ( resource $parser )
+```
+
+Retorna o número da linha onde o analisador XML se encontra, ou FALSE em caso de erro/falha.
+
+**xml_get_error_code**
+
+```php 
+int xml_get_error_code ( resource $parser )
+```
+
+Retorna o código do erro encontrada pelo analisador XML, ou FALSE em caso de erro/falha.
+
+**xml_error_string**
 
 ```php
-<?php
-$str = 'abãéí';
-
-echo utf8_decode($str);
-echo utf8_encode($str);
+string xml_error_string ( int $code )
 ```
-### xml_error_string
-Retorna a descrição do erro encontrada pelo analisador XML. Retorna a string com a descrição ou FALSE em caso de erro/falha.
+
+Retorna a descrição do erro encontrada pelo analisador XML, ou FALSE em caso de erro/falha.
 
 ```php
 <?php
@@ -280,4 +319,205 @@ while ($xmldata = fread($fp, 4096))
 xml_parser_free($xmlparser);
 ```
 
-EXERCÍCIO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_error.php), 
+EXERCÍCIO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_error.php)
+
+### Arrays e Objetos
+
+**xml_parse_into_struct**
+
+```php
+int xml_parse_into_struct ( resource $parser , string $data , array &$values [, array &$index ] )
+```
+
+Esta função analisa os dados, armazenando-os em duas arrays paralelas, uma com os valores e outra opcional contendo os indicadores para os valores da primeira array.
+
+> Nota: O retorno é 0 para falha e 1 para sucesso, mas não pode ser considerado como FALSE ou TRUE ao fazer comparações idênticas (=== ou !==)
+
+**xml_set_object**
+
+```php
+bool xml_set_object ( resource $parser , object &$object )
+```
+
+Permite usar o analisador XML em um objeto. Retorna TRUE como sucesso, ou FALSE como falha.
+
+EXERCÍCIOS: [LINK1](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt2.php) e [LINK2](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_obj.php)
+
+### Manipuladores de Eventos
+
+> Para todas as funções de manipuladores de evento, caso uma função seja passada como uma string vazia, o manipulador é desabilitado para aquele evento.
+
+**xml_set_default_handler**
+
+```php
+bool xml_set_default_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador padrão para o analisador XML. Retorna TRUE em sucesso e FALSE em falha.
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $data )
+```
+Onde $data contém os dados de caractere, que pode ser a declaração XML, a declaração do tipo de documento, entidades ou qualquer dado que não possua um manipulador definido.
+
+**xml_set_start_namespace_decl_handler / xml_set_end_namespace_decl_handler**
+
+```php
+bool xml_set_start_namespace_decl_handler ( resource $parser , callable $handler )
+bool xml_set_end_namespace_decl_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador a ser executado quando abre/fecha uma tag contendo uma declaração namespace.
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $prefix , string $uri ) //start
+handler ( resource $parser , string $prefix ) //end
+```
+Onde $prefix é o prefixo do namespace, e $uri o significado.
+
+> Nota: essas funções não funcionam pelo Libxml [(https://bugs.php.net/bug.php?id=30834)](https://bugs.php.net/bug.php?id=30834)
+
+**xml_set_external_entity_ref_handler**
+
+```php
+bool xml_set_external_entity_ref_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador a ser executado quando o analisador encontra referência para entidade externa. Retorna TRUE em sucesso e FALSE em falha.
+<!ENTITY name SYSTEM "URI"><!ENTITY name PUBLIC "public_ID" "URI">
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $open_entity_names , string $base , string $system_id , string $public_id )
+```
+Onde $open_entity_names contém os nomes das entidades separadas por espaço. $base especifica a base para resolução do ID do sistema (system_id) da entidade externa, mas atualmente, é sempre NULL. $system_id é a referência do ID do sistema (SYSTEM), e $public_id é o ID público (PUBLIC)
+
+**xml_set_notation_decl_handler**
+
+```php
+bool xml_set_notation_decl_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador a ser executado quando o analisador uma anotação (notation). Retorna TRUE em sucesso e FALSE em falha.
+<!NOTATION name SYSTEM "URI"><!NOTATION name PUBLIC "public_ID"><!NOTATION name PUBLIC "public_ID" "URI">
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $notation_name , string $base , string $system_id , string $public_id )
+```
+Onde $notation_name contém o nome da notation. $base especifica a base para resolução do ID do sistema (system_id) da entidade externa, mas atualmente, é sempre NULL. $system_id é a referência do ID do sistema (SYSTEM), e $public_id é o ID público (PUBLIC)
+
+**xml_set_processing_instruction_handler**
+
+```php
+bool xml_set_processing_instruction_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador para Instruções de Processamento (PI). Retorna TRUE em sucesso e FALSE em falha.
+Uma instrução de processamento possui a seguinte estrutura, podendo incluir também código PHP:
+<?
+target data
+?>
+No código abaixo, a PI indica que o arquivo especificado deve ser associado ao documento XML:
+<?xml-stylesheet href="default.xls" type="text/xml"?>
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $target , string $data )
+```
+Onde $target contém o alvo (target) da PI, e $data contém os dados da PI.
+
+**xml_set_unparsed_entity_decl_handler**
+
+```php
+bool xml_set_unparsed_entity_decl_handler ( resource $parser , callable $handler )
+```
+
+Define o manipulador a ser executado quando o analisador encontra declaração de entidade não analisada (unparsed). Retorna TRUE em sucesso e FALSE em falha.
+Uma entidade não analisada geralmente se refere a dados não-XML. Possui a seguinte estrutura:
+<!ENTITY <parameter>name</parameter> {<parameter>publicId</parameter> | <parameter>systemId</parameter>} NDATA <parameter>notationName</parameter>
+A função manipuladora deve conter a seguinte estrutura:
+
+```php
+handler ( resource $parser , string $entity_name , string $base , string $system_id , string $public_id , string $notation_name )
+```
+Onde $entity_name contém o nome da entidade. $base especifica a base para resolução do ID do sistema (system_id) da entidade externa, mas atualmente, é sempre NULL. $system_id é a referência do ID do sistema (SYSTEM), e $public_id é o ID público (PUBLIC). Por fim, $notation_name se refere à notação da entidade
+
+EXERCÍCIO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_events.php)
+
+### Codificação
+
+**utf8_decode / utf8_encode**
+
+```php 
+string utf8_decode ( string $data )
+string utf8_encode ( string $data )
+```
+
+Decodifica de UTF8 para ISO-8859-1 / codifica de ISO-8859-1 para UTF8. Retorna a string convertida ou FALSE em caso de erro/falha.
+
+```php
+<?php
+$str = 'abãéí';
+
+echo utf8_decode($str);
+echo utf8_encode($str);
+```
+
+> Nota: Além dessas funções, temos xml_parser_set_option(XML_OPTION_TARGET_ENCODING) para lidar com codificação do target encoding
+
+## Constantes Pre-definidas
+
+XML_ERROR_NONE (integer)
+XML_ERROR_NO_MEMORY (integer)
+XML_ERROR_SYNTAX (integer)
+XML_ERROR_NO_ELEMENTS (integer)
+XML_ERROR_INVALID_TOKEN (integer)
+XML_ERROR_UNCLOSED_TOKEN (integer)
+XML_ERROR_PARTIAL_CHAR (integer)
+XML_ERROR_TAG_MISMATCH (integer)
+XML_ERROR_DUPLICATE_ATTRIBUTE (integer)
+XML_ERROR_JUNK_AFTER_DOC_ELEMENT (integer)
+XML_ERROR_PARAM_ENTITY_REF (integer)
+XML_ERROR_UNDEFINED_ENTITY (integer)
+XML_ERROR_RECURSIVE_ENTITY_REF (integer)
+XML_ERROR_ASYNC_ENTITY (integer)
+XML_ERROR_BAD_CHAR_REF (integer)
+XML_ERROR_BINARY_ENTITY_REF (integer)
+XML_ERROR_ATTRIBUTE_EXTERNAL_ENTITY_REF (integer)
+XML_ERROR_MISPLACED_XML_PI (integer)
+XML_ERROR_UNKNOWN_ENCODING (integer)
+XML_ERROR_INCORRECT_ENCODING (integer)
+XML_ERROR_UNCLOSED_CDATA_SECTION (integer)
+XML_ERROR_EXTERNAL_ENTITY_HANDLING (integer)
+
+XML_OPTION_CASE_FOLDING (integer)
+XML_OPTION_TARGET_ENCODING (integer)
+XML_OPTION_SKIP_TAGSTART (integer)
+XML_OPTION_SKIP_WHITE (integer)
+
+## SimpleXML
+
+## Introdução
+
+## DOM
+
+## Introdução
+
+## SOAP
+
+## Introdução
+
+## REST
+
+## Introdução
+
+## JSON & AJAX
+
+## Introdução
+
+## Date & Time
+
+## Introdução
