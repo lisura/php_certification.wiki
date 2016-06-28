@@ -1,16 +1,18 @@
 # DATA FORMATS AND TYPES
 
-* XML
-** [Introdução](./2---DATA-FORMATS-AND-TYPES##introdu%C3%A7%C3%A3o)
-** [Extensão](./2---DATA-FORMATS-AND-TYPES#xml-parser)
-** [Codificação](./2---DATA-FORMATS-AND-TYPES#codifica%C3%A7%C3%A3o)
-** [Manipuladores de Eventos](./2---DATA-FORMATS-AND-TYPES#manipuladores-de-eventos)
-** [Funções do XML Parser](./2---DATA-FORMATS-AND-TYPES#fun%C3%A7%C3%B5es-do-xml-parser)
+**XML**
+* [Introdução](./2---DATA-FORMATS-AND-TYPES##introdu%C3%A7%C3%A3o)
+* [Extensão](./2---DATA-FORMATS-AND-TYPES#xml-parser)
+* [Codificação](./2---DATA-FORMATS-AND-TYPES#codifica%C3%A7%C3%A3o)
+* [Manipuladores de Eventos](./2---DATA-FORMATS-AND-TYPES#manipuladores-de-eventos)
+* [Funções do XML Parser](./2---DATA-FORMATS-AND-TYPES#fun%C3%A7%C3%B5es-do-xml-parser)
 
 
 ***
 
-## Introdução
+## XML
+
+### Introdução
 
 ### Definição
 
@@ -46,13 +48,13 @@ Em meados da década de 1990, o World Wide Web Consortium (W3C) começou a traba
 </videogame >
 ```
 
-### XML Parser
+## XML Parser
 
 A extensão para XML do PHP foi baseada no **Expat** de autoria de James Clark ([http://www.libexpat.org/](http://www.libexpat.org/)). Lançado em 1998 e programado em C, foi o primeiro parser de XML open source, sendo assim utilizado em diversos projetos open source. Essa extensão requer que a extensão **libxml** esteja habilitada, embora essa extensão já venha habilitada por padrão. As funções da biblioteca expat também estão habilitadas por padrão.
 
 Três encodings são suportados na versão do PHP: US-ASCII, ISO-8859-1 e UTF-8.
 
-### Codificação
+## Codificação
 
 Há dois tipos de codificação de caracteres, **source encoding** e **target encoding**. A representação interna do documento no PHP é sempre codificada em UTF-8. 
 
@@ -66,7 +68,7 @@ Caso haja caracteres fora da codificação do source encoding, o Analisador XML 
 
 Caso haja caracteres fora da codificação do target encoding, o PHP irá substituir (demote) os caracteres problemáticos por interrogações (?).
 
-### Manipuladores de eventos
+## Manipuladores de eventos
 
 Podemos definir para o analisador XML quais funções devem ser executadas ao encontrar determinados elementos no arquivo XML. Seguem abaixo os manipuladores suportados:
 
@@ -92,9 +94,9 @@ Este manipulador é chamado pela declaração de uma notation.
 Este manipulador é chamado quando o analisador XML encontra uma referência para uma entidade geral analizada externamente. Isto pode ser uma referência para um arquivo ou URL. 
 
 
-### Funções do XML Parser
+## Funções do XML Parser
 
-#### xml_parser_create
+### xml_parser_create
 
 ```php 
 resource xml_parser_create ([ string $encoding ] )
@@ -115,7 +117,7 @@ $xmlparser = xml_parser_create("ISO-8859-1"); //parser agora em ISO-8859-1
 xml_parser_free($xmlparser);
 ```
 
-#### xml_parse
+### xml_parse
 
 ```php 
 int xml_parse ( resource $parser , string $data [, bool $is_final = false ] )
@@ -137,7 +139,7 @@ while ($data=fread($fp,4096))
 xml_parser_free($parser);
 ```
 
-#### xml_parser_create_ns
+### xml_parser_create_ns
 
 ```php 
 resource xml_parser_create_ns ([ string $encoding [, string $separator = ":" ]] )
@@ -157,7 +159,7 @@ xml_parser_free($xmlparser);
 ?>
 ```
 
-#### xml_parser_free
+### xml_parser_free
 
 ```php 
 bool xml_parser_free ( resource $parser )
@@ -173,7 +175,7 @@ xml_parser_free($xmlparser);
 ?>
 ```
 
-#### xml_set_element_handler
+### xml_set_element_handler
 
 ```php 
 bool xml_set_element_handler ( resource $parser , callable $start_element_handler , callable $end_element_handler )
@@ -197,7 +199,7 @@ Onde $name é o nome do elemento.
 > Nota: Os nomes dos elementos e as chaves dos atributos estão em maiúsculo por causa do **case_folded** que está ativado por padrão no analisador XML. Com isso, os nomes estarão sempre em maiúsculo. Isso pode ser desativado através da função xml_parser_set_option() que veremos mais adiante.
 
 
-#### xml_set_character_data_handler
+### xml_set_character_data_handler
 
 ```php 
 bool xml_set_character_data_handler ( resource $parser , callable $handler )
@@ -210,7 +212,7 @@ A função deve conter a seguinte estrutura:
 handler ( resource $parser , string $data )
 ```
 
-#### xml_parser_set_option
+### xml_parser_set_option
 
 ```php 
 bool xml_parser_set_option ( resource $parser , int $option , mixed $value )
@@ -220,14 +222,23 @@ Define uma opção de um analisador XML. Retorna TRUE em sucesso, FALSE em falha
 
 |Opção                     |Tipo                    |Descrição                                                                             |
 |--------------------------|------------------------|--------------------------------------------------------------------------------------|
-|XML_OPTION_CASE_FOLDING   |Integer                 |Controla se case-folding está habilitado para este analisador XML. Ativado por padrão.|
+|XML_OPTION_CASE_FOLDING   |Integer                 |Controla se case-folding está habilitado para este analisador XML. Ativado por padrão. (1=TRUE, 0=FALSE)|
 |XML_OPTION_SKIP_TAGSTART  |Integer                 |Especifica quantos caracteres devem ser ignorados no início do nome de uma tag.       |
-|XML_OPTION_SKIP_WHITE     |Integer                 |Se irá pular valores constituídos por espaços em branco.                              |
+|XML_OPTION_SKIP_WHITE     |Integer                 |Se irá pular valores constituídos por espaços em branco. (1=TRUE, 0=FALSE)            |
 |XML_OPTION_TARGET_ENCODING|String                  |Define qual codificação será usada neste analisador XML. Por pradrão, é definido com a mesma codificação usada pelo xml_parser_create(). Codificações suportadas são ISO-8859-1, US-ASCII e UTF-8.|
 
-EXERCÍCIOS: [LINK1](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse.php) e [LINK2](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_ns.php)
+### xml_parser_get_option
 
-#### utf8_decode / utf8_encode 
+```php 
+mixed xml_parser_get_option ( resource $parser , int $option )
+```
+ 
+Recupera o valor de uma opção de um analisador XML. Retorna o valor da opção em sucesso, FALSE em falha.
+
+
+EXERCÍCIOS: [LINK1](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse.php), [LINK2](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_ns.php), [LINK3](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt.php) e [LINK4](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_opt2.php)
+
+### utf8_decode / utf8_encode 
 Decodifica de UTF8 para ISO-8859-1 / codifica de ISO-8859-1 para UTF8. Retorna a string convertida ou FALSE em caso de erro/falha.
 
 ```php
@@ -237,7 +248,7 @@ $str = 'abãéí';
 echo utf8_decode($str);
 echo utf8_encode($str);
 ```
-#### xml_error_string
+### xml_error_string
 Retorna a descrição do erro encontrada pelo analisador XML. Retorna a string com a descrição ou FALSE em caso de erro/falha.
 
 ```php
@@ -268,3 +279,5 @@ while ($xmldata = fread($fp, 4096))
 
 xml_parser_free($xmlparser);
 ```
+
+EXERCÍCIO: [LINK](https://github.com/lisura/php_certification/blob/master/Questoes/DATA_FORMAT/xml_parse_error.php), 
