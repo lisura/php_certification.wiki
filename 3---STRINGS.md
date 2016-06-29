@@ -1,6 +1,6 @@
 # STRINGS
 
-* [Introdução](./3---STRINGS##introdu%C3%A7%C3%A3o)
+* [Introdução](.//3.1-STRINGS---Introdu%C3%A7%C3%A3o)
 * [Quoting](./3---STRINGS#Quoting HEREDOC & NOWDOC)
 * [HEREDOC & NOWDOC](./3---STRINGS#operadores)
 * [Matching](./3---STRINGS#vari%C3%A1veis)
