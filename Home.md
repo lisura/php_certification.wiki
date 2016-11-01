@@ -42,23 +42,23 @@ Welcome to the php_certification wiki!
 1. Leandro
 2. Fernando
 
-* *Revisão: Ivan* 15/11/2016 (FERIADO) / *Adinan* 17/11/2016
+* *Revisão: Ivan* 17/11/2016 / *Adinan* 22/11/2016
 
 [Modulo 8 - DATABASES](https://github.com/lisura/php_certification/tree/master/conteudo/DATABASE)
 
 1. Ivan
 
-* *Revisão: Fernando* 22/11/2016
+* *Revisão: Fernando* 24/11/2016
 
 [Modulo 9 - SECURITY](https://github.com/lisura/php_certification/tree/master/conteudo/SECURITY)
 
 1. Adinan 
 2. Leandro
 
-* *Revisão: Leandro* 24/11/2016 / *Ivan* 29/11/2016
+* *Revisão: Leandro* 29/11/2016 / *Ivan* 01/12/2016
 
 [Modulo 10 - WEB FEATURES](https://github.com/lisura/php_certification/tree/master/conteudo/WEB_FEATURES)
 
 1. Fernando
 
-* *Revisão: Adinan* 01/12/2016
+* *Revisão: Adinan* 06/12/2016
